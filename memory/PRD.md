@@ -1,0 +1,38 @@
+# Elora Health — Website PRD
+
+## Original Problem Statement
+Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA support services provider) with a calm, warm 20-second video on the homepage set in Australia (suburban backyard, support worker with older woman in wheelchair, park conversations, cooking with support, hands held gently). Overlay lines on the video: "Care that sees the person, living the life fully" / "Every life deserves to flourish." Pages: Home, About Us, Our Services, Contact with enquiry forms and auto-reply emails. Tagline: "Safe Hands. Kind Hearts."
+
+## User Decisions (confirmed)
+- Homepage video: warm licensed stock video clips (Pexels, free license), stitched into one 20.6s 1080p film
+- Phone: +61 474 088 085 (real, replaces placeholder)
+- Header buttons: BOTH "Request a Call Back" (opens modal) and "Contact Us" (link)
+- Colours: soft teal base + warm off-white, accented with the client logo's blue (#12B3E8) and green (#90CF3C)
+- Client logo (WhatsApp JPEG) used in header (symbol crop) and footer (full logo)
+
+## Architecture
+- Frontend: React (CRA) + Tailwind + framer-motion + Lenis smooth scroll; pages: Home / About / Services / Contact; components: Header (glass, mobile menu), Footer (ABN/ACN, Acknowledgement of Country), CallbackModal (Radix Dialog), HeroVideo (20s film, parallax, masked line reveal), Marquee, EnquiryForms
+- Backend: FastAPI (server.py) + MongoDB (enquiries collection); POST /api/enquiries/client, /api/enquiries/professional, /api/enquiries/callback
+- Email: Emergent-managed Resend proxy (EMERGENT_EMAIL_KEY in backend/.env); visitor auto-replies (when email provided) + internal notification to elorahealth1@gmail.com; guardrail gate per playbook
+- Video: public/videos/elora-story.mp4 (4 Pexels clips, ffmpeg xfade, 20.6s, muted loop) + poster.jpg
+
+## Core Requirements (static)
+- 4 pages exactly as per the client's plan brief (no "Our Story" section)
+- Forms: Client (name*, phone*, support NDIS/DVA/Not sure*, message opt + email opt), Professional (name*, organisation*, work email*, type*, message opt), Call Back (name*, phone*, about*, best time*, email opt)
+- Footer: Elora Health Pty Ltd, ABN 87 698 080 054, ACN 698 080 054, email, phone, tagline; NO TFN anywhere
+
+## Implemented (2026-12-06)
+- 20.6s hero film with kinetic masked line-by-line headline reveal, parallax, grain
+- Home (mission, marquee, pillars bento, NDIS/DVA preview, conversation banner), About (meaning of name, 6 values, why choose), Services (7 NDIS + 4 DVA accordions), Contact (4 methods, tabbed enquiry forms, callback form, header modal)
+- All 3 form endpoints save to MongoDB and send emails (auto-reply verified: auto_reply_sent=true)
+- Client logo in header/footer/favicon, palette accented to logo blue/green, phone +61 474 088 085 everywhere
+
+## Backlog / Next
+- P1: Replace stock video + photos with Elora's own footage/photos when provided
+- P1: Confirm header button set with client (per brief: possibly "Register for Jobs / Find a Job")
+- P2: Admin panel to view enquiries; SMS notifications
+- P2: SEO/analytics (Google Ads conversion tracking on form submits)
+
+## Notes
+- No auth in this app; no test credentials (see test_credentials.md)
+- Emails send from Emergent's shared domain with display name "Elora Health"; replies go to elorahealth1@gmail.com

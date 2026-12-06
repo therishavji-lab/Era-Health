@@ -1,0 +1,381 @@
+{
+  "project_name": "Elora Health Pty Ltd",
+  "archetype": "ARCHETYPE 1: ORGANIC & EARTHY with Editorial Healthcare Elevation",
+  "aesthetic_summary": "Warm, calm, human, documentary realism. A blend of high-end Australian editorial care aesthetics with organic soft teal (#1A4D4A / #2D6A68) and warm porcelain/linen off-white (#FAF8F5 / #F4EFEB). Replaces generic medical blue/sterile clinic templates with emotional, dignified storytelling.",
+  "theme": {
+    "default": "light",
+    "tone": "caring, compassionate, respectful, dignifying, independence, belonging"
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Cormorant Garamond, serif",
+        "weights": [400, 500, 600, 700],
+        "google_font_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+        "description": "Lyrical, human, dignified serif for all key headlines, quotes, and editorial milestones. Forbids Inter/Space Grotesk."
+      },
+      "body": {
+        "family": "Plus Jakarta Sans, sans-serif",
+        "weights": [300, 400, 500, 600, 700],
+        "description": "Warm, ultra-legible humanist sans for body text, forms, tables, and microcopy."
+      },
+      "mono_accent": {
+        "family": "JetBrains Mono, monospace",
+        "description": "Subtle badge numbers, ABN / ACN registry metadata, and step counters."
+      }
+    },
+    "scale_rules": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight font-serif leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight font-serif text-teal-950",
+      "subsection_h3": "text-xl sm:text-2xl font-serif text-teal-900 font-medium",
+      "card_h4": "text-lg sm:text-xl font-sans font-semibold text-teal-950",
+      "eyebrow": "text-xs uppercase tracking-[0.22em] font-semibold text-teal-700/90",
+      "body_lead": "text-lg sm:text-xl font-light text-teal-900/80 leading-relaxed",
+      "body_regular": "text-base font-normal text-stone-700 leading-relaxed",
+      "body_small": "text-sm text-stone-600 leading-normal"
+    }
+  },
+  "color_palette": {
+    "brand_colors": {
+      "soft_teal_dark": "#163E3C",
+      "soft_teal_primary": "#205452",
+      "soft_teal_mid": "#2E726F",
+      "soft_teal_light": "#E6F0EE",
+      "soft_teal_subtle": "#F2F7F6",
+      "warm_off_white": "#FAF8F5",
+      "warm_linen": "#F3EFEA",
+      "warm_sand": "#EAE3DA",
+      "eucalyptus_accent": "#4D786D",
+      "terracotta_warm": "#C86D51",
+      "text_main": "#152423",
+      "text_muted": "#556563",
+      "border_subtle": "rgba(32, 84, 82, 0.12)",
+      "border_card": "rgba(32, 84, 82, 0.18)"
+    },
+    "css_variables": {
+      "--background": "38 25% 97%",
+      "--foreground": "173 25% 12%",
+      "--card": "38 28% 99%",
+      "--card-foreground": "173 25% 12%",
+      "--popover": "38 28% 99%",
+      "--popover-foreground": "173 25% 12%",
+      "--primary": "177 45% 23%",
+      "--primary-foreground": "38 30% 98%",
+      "--secondary": "175 25% 93%",
+      "--secondary-foreground": "177 45% 23%",
+      "--muted": "38 18% 92%",
+      "--muted-foreground": "173 12% 38%",
+      "--accent": "16 52% 55%",
+      "--accent-foreground": "0 0% 100%",
+      "--border": "175 20% 86%",
+      "--input": "175 20% 86%",
+      "--ring": "177 45% 23%"
+    }
+  },
+  "logo_mark": {
+    "description": "Custom SVG crafted for 'Elora Health Pty Ltd'. Visual metaphor combines two cupping hands forming a protective leaf and gentle heart with an inner morning sun, symbolizing new beginnings ('Elora'), dignity, and warm human care.",
+    "tagline": "Safe Hands. Kind Hearts.",
+    "code_snippet": "<svg className='w-9 h-9 text-teal-800' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M20 36C20 36 6 26.5 6 16.5C6 11.25 10.25 7 15.5 7C17.5 7 19.3 7.6 20 8.5C20.7 7.6 22.5 7 24.5 7C29.75 7 34 11.25 34 16.5C34 26.5 20 36 20 36Z' fill='#E6F0EE' stroke='#205452' strokeWidth='2' strokeLinejoin='round'/><path d='M13 18C13 18 16 15 20 18C24 21 27 18 27 18' stroke='#205452' strokeWidth='2' strokeLinecap='round'/><circle cx='20' cy='14' r='2.5' fill='#C86D51'/></svg>"
+  },
+  "homepage_video_strategy": {
+    "concept": "Calm, warm, cinematic 20-second background video loops depicting authentic Australian suburban warmth, gum trees, morning light, support workers laughing with elderly participants in wheelchairs, gentle hands held together, and shared everyday meal moments.",
+    "video_urls": [
+      "https://assets.mixkit.co/videos/preview/mixkit-nurse-caregiver-helping-elderly-woman-in-wheelchair-42845-large.mp4",
+      "https://assets.mixkit.co/videos/preview/mixkit-elderly-woman-smiling-outdoors-in-a-garden-42846-large.mp4"
+    ],
+    "fallback_poster": "https://images.unsplash.com/photo-1732194439368-4655fd0ea955?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxjYXJlZ2l2ZXIlMjBlbGRlcmx5JTIwd2hlZWxjaGFpciUyMGdhcmRlbnxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85",
+    "overlay_rule": "bg-gradient-to-r from-black/55 via-black/35 to-black/25 backdrop-blur-[0.5px]. Never exceed black/50 flat blanket. Let the sunlight and genuine smile of the participant shine through.",
+    "revealing_lines": [
+      "Care that sees the person.",
+      "Living the life fully.",
+      "Every life deserves to flourish."
+    ]
+  },
+  "image_urls": [
+    {
+      "category": "Hero & Caregiver in Nature",
+      "description": "Support worker laughing and walking with elderly woman in wheelchair across sunlit Australian park",
+      "image_url": "https://images.unsplash.com/photo-1732194439368-4655fd0ea955?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxjYXJlZ2l2ZXIlMjBlbGRlcmx5JTIwd2hlZWxjaGFpciUyMGdhcmRlbnxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "Hands & Emotional Intimacy",
+      "description": "Close-up of gentle hands held together with compassion, symbolizing Safe Hands",
+      "image_url": "https://images.unsplash.com/photo-1586324304780-c9a5031a3599?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHw0fHxoYW5kcyUyMGhvbGRpbmclMjBjYXJlJTIwZWxkZXJseXxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "Interconnected Community & Trust",
+      "description": "Three pairs of supportive hands clasped together representing community and Kind Hearts",
+      "image_url": "https://images.unsplash.com/photo-1580869318757-a6c605b061ed?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxoYW5kcyUyMGhvbGRpbmclMjBjYXJlJTIwZWxkZXJseXxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "Australian Sunlit Gum Trees",
+      "description": "Australian gum trees and eucalyptus forest in golden natural sunlight",
+      "image_url": "https://images.unsplash.com/photo-1609998277445-c238f9d1d024?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxhdXN0cmFsaWFuJTIwbmF0dXJlJTIwZ3VtJTIwdHJlZXMlMjBzdW5saWdodHxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "Everyday Gardening & Independence",
+      "description": "Participant in wheelchair tending to garden and plants with everyday pride",
+      "image_url": "https://images.unsplash.com/photo-1756312177475-eb9a92b6dc4f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxjYXJlZ2l2ZXIlMjBlbGRlcmx5JTIwd2hlZWxjaGFpciUyMGdhcmRlbnxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "Golden Hour Outdoor Care",
+      "description": "Care companion walking with wheelchair participant across vast open field at sunset",
+      "image_url": "https://images.unsplash.com/photo-1543333995-a78aea2eee50?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxjYXJlZ2l2ZXIlMjBlbGRlcmx5JTIwd2hlZWxjaGFpciUyMGdhcmRlbnxlbnwwfHx8fDE3OTY1Nzg5NjB8MA&ixlib=rb-4.1.0&q=85"
+    }
+  ],
+  "pages_and_structure": {
+    "header": {
+      "logo": "Elora Health mark + 'Elora Health' (serif) + 'Safe Hands. Kind Hearts.' (sub-eyebrow)",
+      "nav_links": [
+        {"name": "Home", "path": "/"},
+        {"name": "About Us", "path": "/about"},
+        {"name": "Our Services", "path": "/services"},
+        {"name": "Contact", "path": "/contact"}
+      ],
+      "right_actions": [
+        {
+          "label": "Request a Call Back",
+          "action": "open_modal_or_scroll_to_callback",
+          "style": "border border-teal-800/30 text-teal-900 bg-white/80 hover:bg-teal-50 px-4 py-2 rounded-full font-medium text-sm transition"
+        },
+        {
+          "label": "Contact Us",
+          "path": "/contact",
+          "style": "bg-[#205452] hover:bg-[#163E3C] text-[#FAF8F5] px-5 py-2 rounded-full font-medium text-sm shadow-sm transition"
+        }
+      ],
+      "visual_treatment": "Crystal glassmorphism: backdrop-blur-xl bg-[#FAF8F5]/85 border-b border-teal-900/10 sticky top-0 z-50 py-3.5 px-6 sm:px-12"
+    },
+    "home_page": [
+      {
+        "section_id": "hero",
+        "description": "Full-height (min-h-[92vh]) hero background video with audio toggle, poster fallback, kinetic masked line-by-line reveal of the 3 key statements, quick badge 'Registered NDIS & DVA Support Provider Australia', and dual action buttons (Explore Support / Request Call Back)."
+      },
+      {
+        "section_id": "mission_statement",
+        "headline": "A little more understanding. A little more kindness.",
+        "text": "The right support to help people live with dignity, independence and a sense of belonging. Because belonging should never depend on ability.",
+        "layout": "Large editorial serif quote with asymmetric decorative terracotta stamp, organic eucalyptus background accent, and counter statistics (e.g. 100% Person-Centered, 24/7 On-Call Support, NDIS & DVA Accredited Standards)."
+      },
+      {
+        "section_id": "editorial_ribbon_marquee",
+        "content": "Safe Hands • Kind Hearts • Dignity First • In-Home Autonomy • Everyday Independence • Respecting Choices • NDIS Registered • DVA Certified Support • Belonging Without Boundaries",
+        "styling": "Slow editorial drift, pale sage-teal bg with dark olive-teal serif typography, massive gap-20."
+      },
+      {
+        "section_id": "core_pillars_bento",
+        "headline": "Care that begins with listening.",
+        "layout": "Asymmetric 3-card Tetris layout: 1) The 'Safe Hands' pillar with close-up imagery, 2) The 'Kind Hearts' pillar with warm quote, 3) Real-time enquiry hotline card with direct 1300 000 000 call button."
+      },
+      {
+        "section_id": "dual_service_preview",
+        "headline": "Tailored pathways for Australians",
+        "content": "Side-by-side feature split between NDIS Support (Empowering choice, independence, community life) and DVA Support (Honouring veterans with respectful, dignified in-home & clinical care) with interactive CTAs directly to the Services page."
+      },
+      {
+        "section_id": "conversation_banner",
+        "headline": "Ready to talk through what is possible?",
+        "text": "Whether you are planning your NDIS plan, seeking DVA assistance, or helping a loved one take their next step, our team is right here with you.",
+        "cta": "Start a Conversation with Us"
+      }
+    ],
+    "about_us_page": {
+      "meaning_behind_name": {
+        "title": "The Meaning Behind 'Elora'",
+        "lead": "In ancient roots, Elora carries the meaning of light, hope, new beginnings, and a blessing.",
+        "narrative": "For us at Elora Health, every person who welcomes us into their home or day brings a unique story. Elora is our promise to be that spark of renewal, patience, and warmth—making a tangible difference so every individual can feel safe, valued, and empowered to flourish on their own terms."
+      },
+      "six_values": [
+        {
+          "title": "Safe Hands",
+          "description": "Support grounded in dignity, trust, safety, and unwavering respect. Our qualified team is vetted, dependable, and trained to safeguard physical and emotional wellbeing.",
+          "icon": "ShieldCheck"
+        },
+        {
+          "title": "Kind Hearts",
+          "description": "Care guided by empathy, patience, and a deep belief in belonging. We see the person first, approaching every interaction with genuine human warmth.",
+          "icon": "HeartHandshake"
+        },
+        {
+          "title": "Support for Every Journey",
+          "description": "Different people, different journeys, shared belief in care and understanding. We adapt our support to your unique rhythm, goals, and culture.",
+          "icon": "Compass"
+        },
+        {
+          "title": "Everyday Independence",
+          "description": "Practical support for routines, personal goals, and choices. We do not take over; we walk beside you to foster autonomy at home and in society.",
+          "icon": "Sparkles"
+        },
+        {
+          "title": "Connection and Belonging",
+          "description": "Encouraging meaningful relationships and community participation. Because true quality of life comes from being an active, valued member of society.",
+          "icon": "Users"
+        },
+        {
+          "title": "Care with Understanding",
+          "description": "A thoughtful, clinically sound approach to personal and health needs. Responsive care plans that evolve as your life moves forward.",
+          "icon": "CheckCircle2"
+        }
+      ],
+      "why_choose_elora": {
+        "title": "Why Choose Elora Health",
+        "pillars": [
+          "Care with compassion: Support workers selected for their empathy and authentic commitment.",
+          "Support with heart: Always listening first, honoring personal preferences and routines.",
+          "Respecting choices: You are the decision-maker of your care journey.",
+          "Dignity and independence: Building capability while safeguarding comfort and peace of mind."
+        ]
+      },
+      "note": "EXPLICIT USER INSTRUCTION: NO 'Our Story' section. Focus purely on The Meaning Behind Our Name, Our Values, and Why Choose Elora Health."
+    },
+    "services_page": {
+      "headline": "Specialized Care Grounded in Respect",
+      "subtitle": "Comprehensive, compassionate support frameworks designed around your NDIS goals and Department of Veterans' Affairs entitlements.",
+      "ndis_services": {
+        "title": "NDIS Services",
+        "badge": "National Disability Insurance Scheme",
+        "description": "Participant-led supports empowering you to live independently, achieve personal milestones, and engage actively in your local community.",
+        "services_list": [
+          {
+            "name": "Daily Living Support",
+            "desc": "Assistance with meal preparation, domestic tasks, shopping, appointments, and household organization tailored to your preferred routine."
+          },
+          {
+            "name": "Personal Care",
+            "desc": "Respectful, discreet assistance with morning/evening routines, showering, grooming, mobility transfers, and hygiene, preserving your dignity at all times."
+          },
+          {
+            "name": "Community Participation",
+            "desc": "Accompaniment to social outings, sporting clubs, educational classes, art groups, and recreational activities that nurture your passions."
+          },
+          {
+            "name": "Support Coordination",
+            "desc": "Expert guidance from experienced coordinators to help navigate your NDIS plan, connect with allied health specialists, and optimize your funding."
+          },
+          {
+            "name": "Supported Independent Living (SIL)",
+            "desc": "Around-the-clock or scheduled assistance in shared or individual living spaces, promoting safety, autonomy, and lifelong living skills."
+          },
+          {
+            "name": "Nursing and Clinical Care",
+            "desc": "Delivered by registered nurses: wound care, medication management, catheter care, diabetes monitoring, and complex health maintenance at home."
+          },
+          {
+            "name": "Plan Management",
+            "desc": "Hassle-free financial administration, prompt invoice payments, budget tracking, and real-time statements without draining your personal time."
+          }
+        ],
+        "cta": "Explore NDIS"
+      },
+      "dva_services": {
+        "title": "DVA Services",
+        "badge": "Department of Veterans' Affairs Community Care",
+        "description": "Honouring Australian veterans and their families with premium in-home clinical, domestic, and respite care tailored to gold and white card holders.",
+        "services_list": [
+          {
+            "name": "In-Home Support",
+            "desc": "Dedicated domestic assistance, personal care, meal preparation, and gentle household maintenance helping veterans continue living safely at home."
+          },
+          {
+            "name": "Nursing and Clinical Care",
+            "desc": "Comprehensive clinical assessments, post-hospitalization recovery, wound dressing, chronic illness management, and medication administration."
+          },
+          {
+            "name": "Community Support",
+            "desc": "Transport to medical specialist consultations, RSL visits, memorial services, community events, and social connectivity."
+          },
+          {
+            "name": "Care and Support Enquiries",
+            "desc": "Dedicated consultation service helping veterans and families understand eligible entitlements, referral processes, and service schedules."
+          }
+        ],
+        "cta": "Explore DVA"
+      }
+    },
+    "contact_page": {
+      "headline": "We're here to help. Let's start a conversation.",
+      "subtext": "Whether you are taking your first steps with NDIS, arranging veteran care, or seeking reliable support for someone you love, our friendly team is ready to listen.",
+      "contact_methods": [
+        {"type": "Call Us", "detail": "1300 000 000", "sub": "Available Mon–Fri 8:30am – 5:30pm (AEST)", "action": "tel:1300000000"},
+        {"type": "Email Us", "detail": "elorahealth1@gmail.com", "sub": "Responses guaranteed within 24 business hours", "action": "mailto:elorahealth1@gmail.com"},
+        {"type": "Send an Enquiry", "detail": "Online Intake Form", "sub": "Choose client or professional pathway below", "action": "#enquiry-form"},
+        {"type": "Request a Call Back", "detail": "Direct Callback Request", "sub": "We call at your chosen time window", "action": "#callback-form"}
+      ],
+      "enquiry_section": {
+        "switcher_options": ["Clients & Families", "Professionals & Referrers"],
+        "client_form_fields": [
+          {"name": "full_name", "label": "Full Name", "type": "text", "required": true, "testid": "client-enquiry-name-input"},
+          {"name": "phone", "label": "Contact Number", "type": "tel", "required": true, "testid": "client-enquiry-phone-input"},
+          {"name": "email", "label": "Email Address", "type": "email", "required": false, "testid": "client-enquiry-email-input"},
+          {"name": "support_needed", "label": "Support Needed", "type": "select", "options": ["NDIS Support", "DVA Support", "Not sure / Need guidance"], "required": true, "testid": "client-enquiry-support-select"},
+          {"name": "message", "label": "Optional Message / How can we help?", "type": "textarea", "required": false, "testid": "client-enquiry-message-input"}
+        ],
+        "professional_form_fields": [
+          {"name": "full_name", "label": "Full Name", "type": "text", "required": true, "testid": "prof-enquiry-name-input"},
+          {"name": "organisation", "label": "Organisation / Clinic / Hospital", "type": "text", "required": true, "testid": "prof-enquiry-org-input"},
+          {"name": "work_email", "label": "Work Email", "type": "email", "required": true, "testid": "prof-enquiry-email-input"},
+          {"name": "phone", "label": "Contact Phone", "type": "tel", "required": true, "testid": "prof-enquiry-phone-input"},
+          {"name": "enquiry_type", "label": "Enquiry Type", "type": "select", "options": ["NDIS referral", "DVA referral", "Partnership", "General enquiry"], "required": true, "testid": "prof-enquiry-type-select"},
+          {"name": "message", "label": "Referral details or message (optional)", "type": "textarea", "required": false, "testid": "prof-enquiry-message-input"}
+        ]
+      },
+      "call_back_form": {
+        "title": "Request a Call Back",
+        "description": "Leave your number and preferred time window. One of our senior care coordinators will ring you for an unhurried, obligation-free chat.",
+        "fields": [
+          {"name": "full_name", "label": "Your Name", "type": "text", "required": true, "testid": "callback-name-input"},
+          {"name": "phone", "label": "Phone Number", "type": "tel", "required": true, "testid": "callback-phone-input"},
+          {"name": "enquiry_about", "label": "Enquiry About", "type": "select", "options": ["NDIS Support", "DVA Support", "General Care Guidance"], "required": true, "testid": "callback-topic-select"},
+          {"name": "best_time", "label": "Best Time to Call", "type": "radio_or_select", "options": ["Anytime", "Morning (9am - 12pm)", "Afternoon (1pm - 5pm)"], "required": true, "testid": "callback-time-select"}
+        ]
+      }
+    },
+    "footer": {
+      "company_legal": "Elora Health Pty Ltd",
+      "tagline": "Safe Hands. Kind Hearts.",
+      "abn": "87 698 080 054",
+      "acn": "698 080 054",
+      "phone": "1300 000 000",
+      "email": "elorahealth1@gmail.com",
+      "acknowledgment_of_country": "Elora Health acknowledges the Traditional Custodians of the lands across Australia on which we live and provide care. We pay our deep respects to Elders past, present, and emerging.",
+      "disclaimer": "Elora Health Pty Ltd operates in accordance with the NDIS Quality and Safeguards Commission and DVA Standards of Care."
+    }
+  },
+  "interactive_dialogs": {
+    "callback_modal": "Global accessible Radix Dialog triggered by the header 'Request a Call Back' button from anywhere on the site, with live form submission feedback using Sonner toast.",
+    "service_expandable_accordions": "Rich collapsible Radix Accordions for both NDIS and DVA services with clean plus/minus icons, detailed care breakdowns, and instant inquiry action."
+  },
+  "motion_and_effects": {
+    "framer_motion": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 24 },
+        "whileInView": { "opacity": 1, "y": 0 },
+        "viewport": { "once": true, "margin": "-60px" },
+        "transition": { "duration": 0.6, "ease": [0.22, 1, 0.36, 1] }
+      },
+      "stagger_container": {
+        "transition": { "staggerChildren": 0.12 }
+      },
+      "hero_line_reveal": {
+        "delay_step": 0.3,
+        "duration": 0.8
+      }
+    },
+    "hover_states": {
+      "cards": "hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(22,62,60,0.08)] hover:border-teal-800/25 transition-all duration-300",
+      "buttons": "active:scale-[0.98] transition-transform duration-150"
+    }
+  },
+  "testing_attributes": {
+    "rule": "Every button, link, form input, selector, accordion trigger, and error state MUST have a data-testid attribute in kebab-case."
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Never use generic centered layouts or Inter/Space Grotesk for headings. Always use Cormorant Garamond for titles to reflect dignity, kindness, and human warmth.",
+    "Use warm off-white (#FAF8F5 / #F4EFEB) and soft teal (#205452 / #163E3C). No bright neon cyberpunk or sterile clinical baby-blue.",
+    "Implement the background video player with robust autoplay, muted, playsinline, loop attributes and a seamless high-res Australian care image fallback poster.",
+    "Header must have both 'Request a Call Back' and 'Contact Us' buttons visible on desktop. Header background MUST NOT be transparent; use blur with tinted warm off-white.",
+    "Include the Acknowledgement of Country and full ABN / ACN registry numbers in the footer.",
+    "All form submissions must show positive confirmation toasts using Sonner.",
+    "Ensure 100% responsive behavior from mobile (375px) to ultra-wide displays."
+  ]
+}
