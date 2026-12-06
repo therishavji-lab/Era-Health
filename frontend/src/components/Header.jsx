@@ -76,9 +76,11 @@ export default function Header() {
   const location = useLocation();
 
   const [menusClosed, setMenusClosed] = useState(false);
+  const [expanded, setExpanded] = useState(null);
 
   useEffect(() => {
     setOpen(false);
+    setExpanded(null);
     setMenusClosed(true);
     document.activeElement?.blur();
   }, [location.pathname, location.hash]);
@@ -101,11 +103,11 @@ export default function Header() {
       }`}
     >
       <div className="flex h-[78px] items-center gap-6 px-5 sm:px-8 lg:px-14 xl:gap-10 xl:px-20">
-        <Link to="/" data-testid={HEADER.logo} className="flex shrink-0 items-center gap-3" aria-label="Elora Health home">
-          <img src="/elora-mark.webp" width="251" height="112" decoding="async" alt="Elora Health" className="logo-beat h-11 w-auto object-contain sm:h-12" />
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="font-serif text-[1.35rem] font-semibold tracking-tight text-teal-900">Elora Health</span>
-            <span className="mt-1 text-[0.58rem] font-semibold uppercase tracking-widest2 text-teal-700/80">Safe Hands. Kind Hearts.</span>
+        <Link to="/" data-testid={HEADER.logo} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Elora Health home">
+          <img src="/elora-mark.webp" width="251" height="112" decoding="async" alt="" className="logo-beat h-9 w-auto object-contain sm:h-12" />
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap font-serif text-xl font-semibold tracking-tight text-teal-900 sm:text-[1.35rem]">Elora Health</span>
+            <span className="mt-1 whitespace-nowrap text-[0.5rem] font-semibold uppercase tracking-[0.16em] text-teal-700/80 sm:text-[0.58rem] sm:tracking-widest2">Safe Hands. Kind Hearts.</span>
           </span>
         </Link>
 
@@ -207,25 +209,51 @@ export default function Header() {
               <LoginMenu className="w-full py-2" />
             </div>
             <nav className="mt-4 flex flex-col">
-              {NAV.map((item) => (
-                <div key={item.path} className="border-t border-teal-900/10 py-2">
-                  <NavLink
-                    to={item.path}
-                    end={item.path === "/"}
-                    data-testid={`mobile-${item.id}`}
-                    className={({ isActive }) =>
-                      `block rounded-xl px-3 py-2 font-serif text-2xl transition-colors ${isActive ? "text-teal-700" : "text-ink"}`
-                    }
-                  >
-                    {item.name}
-                  </NavLink>
-                  {item.groups && (
-                    <div className="pb-1 pl-2">
-                      <Groups item={item} onCallback={callback} prefix="mobile-" />
+              {NAV.map((item) => {
+                const isOpen = expanded === item.name;
+                return (
+                  <div key={item.path} className="border-t border-teal-900/10">
+                    <div className="flex items-center">
+                      <NavLink
+                        to={item.path}
+                        end={item.path === "/"}
+                        data-testid={`mobile-${item.id}`}
+                        className={({ isActive }) =>
+                          `flex-1 px-3 py-3.5 font-serif text-2xl transition-colors ${isActive ? "text-teal-700" : "text-ink"}`
+                        }
+                      >
+                        {item.name}
+                      </NavLink>
+                      {item.groups && (
+                        <button
+                          data-testid={`mobile-${item.id}-toggle`}
+                          onClick={() => setExpanded(isOpen ? null : item.name)}
+                          aria-expanded={isOpen}
+                          aria-label={`${isOpen ? "Hide" : "Show"} ${item.name} menu`}
+                          className="flex h-11 w-11 items-center justify-center rounded-full text-teal-800 transition-colors hover:bg-teal-50"
+                        >
+                          <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                        </button>
+                      )}
                     </div>
-                  )}
-                </div>
-              ))}
+                    <AnimatePresence initial={false}>
+                      {item.groups && isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pb-3 pl-2">
+                            <Groups item={item} onCallback={callback} prefix="mobile-" />
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </nav>
           </motion.div>
         )}

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, PhoneCall } from "lucide-react";
@@ -8,32 +8,36 @@ import { HOME } from "@/constants/testIds";
 export default function HeroVideo() {
   const ref = useRef(null);
   const { openCallback } = useCallbackModal();
+  const [desktop] = useState(() => window.matchMedia("(min-width: 768px)").matches);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.4]);
 
   return (
-    <section ref={ref} data-testid={HOME.hero} className="relative flex min-h-[100svh] items-end overflow-hidden bg-teal-950">
-      <motion.div style={{ y }} className="absolute inset-0 scale-[1.12]">
-        <video
-          data-testid={HOME.heroVideo}
-          className="h-full w-full object-cover [filter:brightness(1.14)_saturate(1.12)_contrast(1.03)]"
-          poster="/videos/poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source src="/videos/elora-story-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/videos/elora-story.mp4" type="video/mp4" />
-        </video>
-      </motion.div>
+    <section ref={ref} data-testid={HOME.hero} className="relative flex flex-col bg-teal-950 md:min-h-[100svh] md:justify-end md:overflow-hidden">
+      {/* Phones: the whole 16:9 film sits in its own frame. Tablets and up: it fills the hero. */}
+      <div className="relative mt-[78px] aspect-video w-full overflow-hidden md:absolute md:inset-0 md:mt-0 md:aspect-auto md:scale-[1.12]">
+        <motion.div style={desktop ? { y } : undefined} className="h-full w-full">
+          <video
+            data-testid={HOME.heroVideo}
+            className="h-full w-full object-cover [filter:brightness(1.14)_saturate(1.12)_contrast(1.03)]"
+            poster="/videos/poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          >
+            <source src="/videos/elora-story-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/videos/elora-story.mp4" type="video/mp4" />
+          </video>
+        </motion.div>
+      </div>
 
-      <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-teal-950/15 to-teal-950/10" />
-      <div className="pointer-events-none absolute inset-0 grain" />
+      <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 hidden bg-gradient-to-t from-teal-950/75 via-teal-950/15 to-teal-950/10 md:block" />
+      <div className="pointer-events-none absolute inset-0 hidden grain md:block" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[2200px] lg:px-14 xl:px-20 px-5 pb-20 pt-40 sm:px-8 lg:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-[2200px] px-5 pb-16 pt-10 sm:px-8 md:pb-20 md:pt-40 lg:px-14 lg:pb-28 xl:px-20">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
