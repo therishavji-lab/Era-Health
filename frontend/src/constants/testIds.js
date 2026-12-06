@@ -19,6 +19,8 @@ export const HEADER = {
   navAbout: "header-nav-about",
   navServices: "header-nav-services",
   navContact: "header-nav-contact",
+  findJobBtn: "header-find-job-button",
+  registerJobBtn: "header-register-job-button",
   callBackBtn: "header-callback-button",
   contactBtn: "header-contact-button",
   mobileToggle: "header-mobile-menu-toggle",

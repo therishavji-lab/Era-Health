@@ -27,9 +27,13 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 - All 3 form endpoints save to MongoDB and send emails (auto-reply verified: auto_reply_sent=true)
 - Client logo in header/footer/favicon, palette accented to logo blue/green, phone +61 474 088 085 everywhere
 
+## Implemented (2026-12-06, iteration 2)
+- Logo: white background removed (unmultiply alpha) → transparent elora-logo.png / elora-mark.png; subtle heartbeat pulse animation; favicon updated
+- Video recast at user request ("all person should aussie fair"): new 20.6s film = garden walk (fair support worker pushing wheelchair) → park bench conversation (fair couple, man in wheelchair) → kitchen (fair man in wheelchair cooking) → elderly couple's hands; frames analyzed per clip
+- Jobs buttons: "Find a Job" and "Register for Jobs" added to desktop header + mobile menu; JobsModal with Find/Register tabs; POST /api/jobs/register saves + sends thank-you email + internal notification (verified auto_reply_sent=true)
+
 ## Backlog / Next
 - P1: Replace stock video + photos with Elora's own footage/photos when provided
-- P1: Confirm header button set with client (per brief: possibly "Register for Jobs / Find a Job")
 - P2: Admin panel to view enquiries; SMS notifications
 - P2: SEO/analytics (Google Ads conversion tracking on form submits)
 

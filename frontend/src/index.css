@@ -81,12 +81,26 @@ body {
   color: transparent;
 }
 
-@keyframes floaty {
+@keyframes logoBeat {
   0%,
   100% {
-    transform: translateY(0);
+    transform: scale(1);
   }
-  50% {
-    transform: translateY(-10px);
+  6% {
+    transform: scale(1.06);
+  }
+  12% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.04);
+  }
+  24% {
+    transform: scale(1);
   }
 }
+.logo-beat {
+  animation: logoBeat 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+

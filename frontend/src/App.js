@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CallbackModal from "@/components/CallbackModal";
+import JobsModal from "@/components/JobsModal";
 import { CallbackContext } from "@/context/CallbackContext";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -41,7 +42,9 @@ function ScrollToTop() {
 
 function App() {
   const [callbackOpen, setCallbackOpen] = useState(false);
+  const [jobs, setJobs] = useState({ open: false, tab: "find" });
   const openCallback = () => setCallbackOpen(true);
+  const openJobs = (tab = "find") => setJobs({ open: true, tab });
 
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
@@ -61,7 +64,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <CallbackContext.Provider value={{ openCallback }}>
+      <CallbackContext.Provider value={{ openCallback, openJobs }}>
         <BrowserRouter>
           <ScrollToTop />
           <Toaster position="top-center" richColors closeButton />
@@ -74,6 +77,11 @@ function App() {
           </Routes>
           <Footer />
           <CallbackModal open={callbackOpen} onOpenChange={setCallbackOpen} />
+          <JobsModal
+            open={jobs.open}
+            initialTab={jobs.tab}
+            onOpenChange={(v) => setJobs((s) => ({ ...s, open: v }))}
+          />
         </BrowserRouter>
       </CallbackContext.Provider>
     </ErrorBoundary>

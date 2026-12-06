@@ -7,7 +7,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export const inputCls =
   "w-full rounded-xl border border-teal-900/15 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20";
-const labelCls = "mb-1.5 block text-xs font-semibold text-teal-900";
+export const labelCls = "mb-1.5 block text-xs font-semibold text-teal-900";
 const btnCls =
   "inline-flex items-center justify-center gap-2 rounded-full bg-teal-800 px-7 py-3 text-sm font-semibold text-porcelain transition hover:bg-teal-900 active:scale-[0.98] disabled:opacity-60";
 

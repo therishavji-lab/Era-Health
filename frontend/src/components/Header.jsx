@@ -15,7 +15,7 @@ const NAV = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { openCallback } = useCallbackModal();
+  const { openCallback, openJobs } = useCallbackModal();
   const location = useLocation();
 
   useEffect(() => setOpen(false), [location.pathname]);
@@ -35,22 +35,28 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link to="/" data-testid={HEADER.logo} className="flex items-center" aria-label="Elora Health home">
+          <Link to="/" data-testid={HEADER.logo} className="flex items-center gap-3" aria-label="Elora Health home">
           <img
-            src="/elora-mark.jpg"
+            src="/elora-mark.png"
             alt="Elora Health"
-            className="h-12 w-auto rounded-lg bg-white object-contain p-0.5 sm:h-[52px]"
+            className="logo-beat h-11 w-auto object-contain sm:h-12"
           />
+          <span className="hidden flex-col leading-none sm:flex">
+            <span className="font-serif text-[1.35rem] font-semibold tracking-tight text-teal-900">Elora Health</span>
+            <span className="mt-1 text-[0.58rem] font-semibold uppercase tracking-widest2 text-teal-700/80">
+              Safe Hands. Kind Hearts.
+            </span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {NAV.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               data-testid={item.id}
               className={({ isActive }) =>
-                `group relative text-[0.82rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                `group relative whitespace-nowrap text-[0.82rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
                   isActive ? "text-teal-800" : "text-ink/70 hover:text-teal-800"
                 }`
               }
@@ -69,18 +75,33 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex xl:gap-2.5">
+          <button
+            data-testid={HEADER.findJobBtn}
+            onClick={() => openJobs("find")}
+            className="rounded-full px-3 py-2 text-xs font-semibold text-teal-900 transition hover:bg-teal-50 active:scale-[0.98]"
+          >
+            Find a Job
+          </button>
+          <button
+            data-testid={HEADER.registerJobBtn}
+            onClick={() => openJobs("register")}
+            className="rounded-full border border-brand-green/70 bg-brand-green/10 px-3.5 py-2 text-xs font-semibold text-teal-900 transition hover:bg-brand-green/25 active:scale-[0.98]"
+          >
+            Register for Jobs
+          </button>
+          <span className="mx-0.5 hidden h-5 w-px bg-teal-900/15 xl:block" />
           <button
             data-testid={HEADER.callBackBtn}
             onClick={openCallback}
-            className="rounded-full border border-teal-800/30 bg-white/80 px-4 py-2 text-sm font-medium text-teal-900 transition-all duration-200 hover:border-teal-700 hover:bg-teal-50 active:scale-[0.98]"
+            className="rounded-full border border-teal-800/30 bg-white/80 px-3.5 py-2 text-xs font-medium text-teal-900 transition hover:border-teal-700 hover:bg-teal-50 active:scale-[0.98] xl:px-4 xl:text-sm"
           >
             Request a Call Back
           </button>
           <Link
             data-testid={HEADER.contactBtn}
             to="/contact"
-            className="rounded-full bg-teal-800 px-5 py-2 text-sm font-medium text-porcelain shadow-sm transition-all duration-200 hover:bg-teal-900 active:scale-[0.98]"
+            className="rounded-full bg-teal-800 px-4 py-2 text-xs font-medium text-porcelain shadow-sm transition hover:bg-teal-900 active:scale-[0.98] xl:px-5 xl:text-sm"
           >
             Contact Us
           </Link>
@@ -122,6 +143,28 @@ export default function Header() {
               ))}
             </nav>
             <div className="mt-5 flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  data-testid={HEADER.findJobBtn}
+                  onClick={() => {
+                    setOpen(false);
+                    openJobs("find");
+                  }}
+                  className="rounded-full border border-teal-800/30 bg-white px-4 py-2.5 text-xs font-semibold text-teal-900"
+                >
+                  Find a Job
+                </button>
+                <button
+                  data-testid={HEADER.registerJobBtn}
+                  onClick={() => {
+                    setOpen(false);
+                    openJobs("register");
+                  }}
+                  className="rounded-full border border-brand-green/70 bg-brand-green/10 px-4 py-2.5 text-xs font-semibold text-teal-900"
+                >
+                  Register for Jobs
+                </button>
+              </div>
               <button
                 data-testid={HEADER.callBackBtn}
                 onClick={() => {

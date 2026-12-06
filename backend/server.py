@@ -246,6 +246,18 @@ def _internal_notification(kind: str, name: str, contact: str, detail: str, mess
     return _shell(f"New {kind} enquiry: {name}", inner)
 
 
+def _job_reply(name: str, role: str) -> str:
+    inner = (
+        f'<p {_P}>Dear {escape(name)},</p>'
+        f"<p {_P}>Thank you for registering your interest in joining the Elora Health team. We have noted "
+        f"your interest in a {escape(role)} role.</p>"
+        f"<p {_P}>Our team will keep your details on file and contact you when a suitable role becomes "
+        f"available. If you would like to share your resume in the meantime, please reply to this email.</p>"
+        + _sig()
+    )
+    return _shell("Thank you for registering your interest | Elora Health", inner)
+
+
 # ---------- models ----------
 class ClientEnquiryIn(BaseModel):
     full_name: str = Field(min_length=1, max_length=120)
@@ -269,6 +281,14 @@ class CallbackIn(BaseModel):
     email: str | None = Field(default=None, max_length=160)
     enquiry_about: str
     best_time: str
+
+
+class JobsRegisterIn(BaseModel):
+    full_name: str = Field(min_length=1, max_length=120)
+    email: str = Field(min_length=5, max_length=160)
+    phone: str = Field(min_length=4, max_length=40)
+    role_interest: str
+    message: str | None = Field(default=None, max_length=2000)
 
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -419,6 +439,44 @@ async def create_callback_request(input: CallbackIn):
         doc["phone"] + (f" | {email}" if email else ""),
         f"About: {input.enquiry_about} | Preferred time: {input.best_time}",
         None,
+    )
+    return {"status": "success", "id": doc["id"], "auto_reply_sent": auto_sent}
+
+
+@api_router.post("/jobs/register")
+async def register_job_interest(input: JobsRegisterIn):
+    if input.role_interest not in ("Support Worker", "Registered Nurse", "Support Coordinator", "Other"):
+        raise HTTPException(status_code=400, detail="Please choose a role.")
+    email = _check_email(input.email, "email")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "type": "job",
+        "full_name": input.full_name.strip(),
+        "email": email,
+        "phone": input.phone.strip(),
+        "role_interest": input.role_interest,
+        "message": (input.message or "").strip(),
+        "created_at": _now_iso(),
+    }
+    await db.enquiries.insert_one(doc)
+
+    auto_sent = False
+    try:
+        await send_email(
+            to=email,
+            subject="Thank you for registering your interest | Elora Health",
+            html=_job_reply(doc["full_name"], input.role_interest),
+        )
+        auto_sent = True
+    except Exception as exc:
+        logger.warning("Job registration auto-reply failed (registration still saved): %s", exc)
+
+    await _notify(
+        "Job registration",
+        doc["full_name"],
+        f"{email} | {doc['phone']}",
+        f"Role interest: {input.role_interest}",
+        doc["message"],
     )
     return {"status": "success", "id": doc["id"], "auto_reply_sent": auto_sent}
 
