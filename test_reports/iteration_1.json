@@ -1,0 +1,65 @@
+{
+  "summary": "Full re-verification of Elora Health marketing site after the hero-video codec fix and performance pass. Video, image loading, lazy routes, header dropdowns, modals, auth (login/logout + reload persistence), contact page content/dialogs, mobile menu, and horizontal-overflow were all tested. Everything passes. The original Safari/iOS bug (H.264 yuv444p High 4:4:4 Predictive) is definitively fixed: ffprobe confirms both MP4s are now yuv420p (desktop 1280x720 High, mobile 854x480 Main) and both serve HTTP 200 + HTTP 206 Range with content-type video/mp4. Chromium playback verified end-to-end (readyState=4, videoWidth>0, paused=false, currentTime advances ~2.5s over 2.5s, no video.error). WebKit engine could NOT be tested in this container because the WebKit binary requires libgtk-4 / libgstreamer / libmanette which are not installed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_1.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "No code changes were needed. Fix is correct: HeroVideo.jsx uses two <source> elements (desktop + mobile) and currentSrc resolves to the appropriate file based on media query at both 1920x800 and 390x800. Backend /api/auth/session returns 200 {user:null} eliminating the prior 401 noise."
+  ],
+  "verifications": {
+    "video_codec_ffprobe": {
+      "elora-story.mp4": "h264 High yuv420p 1280x720 duration=20.6s",
+      "elora-story-mobile.mp4": "h264 Main yuv420p 854x480 duration=20.6s"
+    },
+    "video_http": {
+      "GET elora-story.mp4": "HTTP/2 200, content-type video/mp4, accept-ranges bytes",
+      "Range bytes=0-99 elora-story.mp4": "HTTP/2 206, content-range bytes 0-99/2436987",
+      "GET elora-story-mobile.mp4": "HTTP/2 200, content-type video/mp4",
+      "Range bytes=0-99 elora-story-mobile.mp4": "HTTP/2 206, content-range bytes 0-99/1195173"
+    },
+    "video_runtime_chromium": {
+      "desktop_1920x800": "currentSrc=/videos/elora-story.mp4, readyState=4, videoWidth=1280, duration=20.6, paused=false, error=null, currentTime 4.50 -> 7.01 (delta 2.50)",
+      "mobile_390x800": "currentSrc=/videos/elora-story-mobile.mp4, readyState=4, videoWidth=854, duration=20.6, paused=false, error=null"
+    },
+    "video_runtime_webkit": "NOT TESTED - playwright webkit binary cannot run in this container (missing libgtk-4.so.1, libgstreamer libs, libmanette). The codec/profile verification via ffprobe (yuv420p H.264 High/Main) is the authoritative proof that the Safari/iOS decoder incompatibility is fixed; two <source> tags ensure the mobile Main-profile asset is served to narrow viewports.",
+    "images_broken_per_page": {"/":0, "/about":0, "/services":0, "/services/ndis":0, "/services/dva":0, "/contact":0},
+    "horizontal_overflow": {"1920": "none on all pages", "390": "none on all pages"},
+    "auth_401s_on_signed_out_browse": "0 - /api/auth/me and /api/auth/refresh are not called for signed-out visitors. /api/auth/session returns 200 {user:null}.",
+    "app_console_errors_signed_out": "0 across /, /about, /services, /services/ndis, /services/dva, /contact",
+    "third_party_warnings_ignored": [
+      "assets.emergent.sh/scripts/emergent-main.js: 'container must have non-static position' (ScrollArea platform warning)",
+      "PostHog: 'Events dropped because user agent looks like a bot' (expected in headless test)"
+    ],
+    "header_dropdown_our_services": "Hover reveals NDIS and DVA sub-links. Clicking 'Plan Management' navigates to /services/ndis#plan-management and dropdown closes.",
+    "modals": {
+      "home-request-callback-button -> callback-modal": "PASS",
+      "header-register-job-button -> jobs-modal": "PASS",
+      "header-find-job-button -> jobs-modal": "PASS",
+      "header-login-menu-button -> header-login-option -> auth-modal": "PASS"
+    },
+    "auth_flow": {
+      "login (delivered+elora@resend.dev)": "header-login-label became 'Test'",
+      "reload persistence": "header-login-label remained 'Test' after full page reload",
+      "logout + reload": "header-login-label returned to 'Login'"
+    },
+    "contact_page": {
+      "phone +61 474 088 085": "present",
+      "email elorahealth1@gmail.com": "present",
+      "contact-enquiry-card -> enquiry-dialog with enquiry-type-client + enquiry-type-professional choices": "PASS (dialog renders, not submitted to avoid real emails)"
+    },
+    "mobile_menu_390": "header-mobile-menu-toggle opens menu listing Home, About Us + 3 sub-links, Our Services with NDIS and DVA sub-links including Plan Management, Contact sub-links, Login, Register for Jobs, Find a Job"
+  },
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "delivered+elora@resend.dev / EloraTest!2026 - used for auth flow test and logged out afterwards; no data modified",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All review-request items passed in Chromium. Only unresolved verification: WebKit-engine playback was not runtime-tested because the WebKit browser binary cannot be installed in this container (missing system libs listed in report). If WebKit runtime proof is required, test on a host with those libs installed, or verify manually on a real iOS Safari device. ffprobe + two <source> tags + HTTP 206 Range support make the fix structurally correct for Safari/iOS. Form submissions to /api/enquiries/* and /api/jobs/register were intentionally NOT submitted to avoid real emails to the business inbox.",
+  "rca of the issue": "Original user report ('video not working') was caused by the hero MP4 being encoded as H.264 High 4:4:4 Predictive with pix_fmt yuv444p. Safari (desktop + iOS) and most mobile hardware H.264 decoders only support 4:2:0 chroma subsampling, so the <video> element errored silently (or showed only the poster) on those browsers. Headless Chromium decodes 4:4:4 in software, which is why the main agent's earlier self-check did not reveal the bug. Fix applied by main agent before this test run: re-encoded to yuv420p for both desktop (1280x720 High) and mobile (854x480 Main), and HeroVideo.jsx now emits two <source> tags so mobile viewports get the smaller Main-profile file. ffprobe confirms the new encoding; HTTP serving verified with 200/206 + accept-ranges; runtime playback in Chromium confirmed."
+}

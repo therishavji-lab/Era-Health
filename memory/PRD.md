@@ -64,3 +64,8 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 ### Backlog
 - P0: Client to confirm which NDIS services Elora is authorised to deliver (plan note) and supply final "Why Choose" wording
 - P1: Account page / staff enquiry inbox; P2: real job listings
+
+## Update — Dec 2026: Video bug fix + speed pass
+- Root cause of "video not working": hero MP4 was encoded H.264 4:4:4 (yuv444p), unplayable on Safari/iOS and most phones. Re-encoded yuv420p: 1280x720 (2.4MB) desktop, 854x480 (1.2MB) phones; two <source> tags in HeroVideo.jsx. ALWAYS pass -pix_fmt yuv420p after xfade.
+- Speed: local WebP service images with srcset (public/images, 640/1200w), Picture.jsx (lazy, async decode), WebP logos + small favicon, non-blocking fonts with fewer weights, React.lazy pages and modals, GET /api/auth/session (no 401s for signed-out visitors). Production build: 0 warnings, main JS 201KB gzip.
+- Tested: testing agent iteration_1.json, 100% pass in Chromium. Safari/WebKit runtime NOT tested (engine unavailable in container).

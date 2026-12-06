@@ -29,8 +29,11 @@ html.lenis body {
   overflow: hidden;
 }
 
-body {
+html {
   position: relative;
+}
+
+body {
   margin: 0;
   background: var(--porcelain);
   color: var(--ink);
