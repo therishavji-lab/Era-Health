@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { Suspense, createContext, lazy, useCallback, useContext, useEffect, useState } from "react";
 import axios from "axios";
-import AuthModal from "@/components/AuthModal";
 
+const AuthModal = lazy(() => import("@/components/AuthModal"));
 const AUTH_API = `${process.env.REACT_APP_BACKEND_URL}/api/auth`;
 const http = axios.create({ baseURL: AUTH_API, withCredentials: true });
 
@@ -25,9 +25,8 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     http
-      .get("/me")
-      .catch(() => http.post("/refresh"))
-      .then((res) => setUser(res.data))
+      .get("/session")
+      .then((res) => setUser(res.data.user || false))
       .catch(() => setUser(false));
   }, []);
 
@@ -44,7 +43,9 @@ export function AuthProvider({ children }) {
   return (
     <AuthContext.Provider value={{ user, login, register, logout, requestReset, resetPassword, openAuth }}>
       {children}
-      <AuthModal open={modal.open} initialMode={modal.mode} onOpenChange={(open) => setModal((m) => ({ ...m, open }))} />
+      <Suspense fallback={null}>
+        {modal.open && <AuthModal open initialMode={modal.mode} onOpenChange={(open) => setModal((m) => ({ ...m, open }))} />}
+      </Suspense>
     </AuthContext.Provider>
   );
 }

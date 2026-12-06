@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import Picture from "@/components/Picture";
 import { IMG } from "@/data/site";
 
 const OPTIONS = [
@@ -32,7 +33,7 @@ export default function Services() {
             </a>
           </Reveal>
           <div className="relative min-h-[320px]">
-            <img src={IMG.servicesHero} alt="A carer kneeling and holding the hands of a man in a wheelchair at home" className="absolute inset-0 h-full w-full object-cover" />
+            <Picture src={IMG.servicesHero} alt="A carer kneeling and holding the hands of a man in a wheelchair at home" eager className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>
@@ -57,7 +58,7 @@ export default function Services() {
                   data-testid={o.testid}
                   className="group relative flex min-h-[460px] items-end overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 lg:min-h-[560px]"
                 >
-                  <img src={o.img} alt={o.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Picture src={o.img} alt={o.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/30 to-transparent" />
                   <span className="relative block p-8 sm:p-10">
                     <span className="block font-serif text-4xl text-porcelain sm:text-5xl">{o.title}</span>

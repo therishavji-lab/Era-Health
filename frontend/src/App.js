@@ -1,19 +1,20 @@
-import { Component, useEffect, useState } from "react";
+import { Component, Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CallbackModal from "@/components/CallbackModal";
-import JobsModal from "@/components/JobsModal";
 import { CallbackContext } from "@/context/CallbackContext";
 import { AuthProvider } from "@/context/AuthContext";
 import Home from "@/pages/Home";
-import About from "@/pages/About";
-import Services from "@/pages/Services";
-import Contact from "@/pages/Contact";
-import ServiceList from "@/pages/ServiceList";
+
+const About = lazy(() => import("@/pages/About"));
+const Services = lazy(() => import("@/pages/Services"));
+const ServiceList = lazy(() => import("@/pages/ServiceList"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const CallbackModal = lazy(() => import("@/components/CallbackModal"));
+const JobsModal = lazy(() => import("@/components/JobsModal"));
 
 class ErrorBoundary extends Component {
   state = { error: null };
@@ -78,6 +79,7 @@ function App() {
           <ScrollToTop />
           <Toaster position="top-center" richColors closeButton />
           <Header />
+          <Suspense fallback={<div className="min-h-screen bg-porcelain" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -86,13 +88,14 @@ function App() {
             <Route path="/services/dva" element={<ServiceList kind="dva" />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
+          </Suspense>
           <Footer />
-          <CallbackModal open={callbackOpen} onOpenChange={setCallbackOpen} />
-          <JobsModal
-            open={jobs.open}
-            initialTab={jobs.tab}
-            onOpenChange={(v) => setJobs((s) => ({ ...s, open: v }))}
-          />
+          <Suspense fallback={null}>
+            {callbackOpen && <CallbackModal open onOpenChange={setCallbackOpen} />}
+            {jobs.open && (
+              <JobsModal open initialTab={jobs.tab} onOpenChange={(v) => setJobs((st) => ({ ...st, open: v }))} />
+            )}
+          </Suspense>
         </BrowserRouter>
       </CallbackContext.Provider>
       </AuthProvider>

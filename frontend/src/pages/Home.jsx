@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, HeartHandshake, PhoneCall, ShieldCheck } from
 import HeroVideo from "@/components/HeroVideo";
 import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
+import Picture from "@/components/Picture";
 import { useCallbackModal } from "@/context/CallbackContext";
 import { HOME } from "@/constants/testIds";
 import { IMG as SITE_IMG } from "@/data/site";
@@ -58,7 +59,7 @@ export default function Home() {
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
             <Reveal>
               <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl">
-                <img
+                <Picture
                   src={SITE_IMG.safeHands}
                   alt="A carer holding the hands of an older woman at home"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -76,10 +77,10 @@ export default function Home() {
 
             <Reveal delay={0.1}>
               <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl">
-                <img
+                <Picture
                   src={SITE_IMG.kindHearts}
                   alt="A support worker and an older woman laughing together"
-                  loading="lazy"
+                 
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/30 to-transparent" />
@@ -156,7 +157,7 @@ export default function Home() {
                   className="group relative block overflow-hidden rounded-3xl"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
-                    <img
+                    <Picture
                       src={card.img}
                       alt={card.title}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

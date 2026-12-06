@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowRight, FileText, Mail, Phone, PhoneCall } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import Picture from "@/components/Picture";
 import EnquiryDialog, { ENQUIRY_TYPES, EnquiryTypeCard } from "@/components/EnquiryDialog";
 import { useCallbackModal } from "@/context/CallbackContext";
 import { EMAIL, IMG, PHONE_DISPLAY, PHONE_HREF } from "@/data/site";
@@ -59,7 +60,7 @@ export default function Contact() {
             </div>
           </Reveal>
           <div className="relative min-h-[320px]">
-            <img src={IMG.reception} alt="A smiling Elora Health team member at the front desk" className="absolute inset-0 h-full w-full object-cover" />
+            <Picture src={IMG.reception} alt="A smiling Elora Health team member at the front desk" eager className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>

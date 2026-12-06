@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import Picture from "@/components/Picture";
 import { IMG } from "@/data/site";
 
 const VALUES = [
@@ -47,7 +48,7 @@ export default function About() {
             </p>
           </Reveal>
           <div className="relative min-h-[360px]">
-            <img src={IMG.gumtrees} alt="Australian gum trees in golden light" className="absolute inset-0 h-full w-full object-cover" />
+            <Picture src={IMG.gumtrees} alt="Australian gum trees in golden light" eager className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-transparent to-transparent" />
             <p className="absolute inset-x-0 bottom-0 p-8 font-serif text-2xl italic leading-snug text-porcelain sm:p-12 sm:text-3xl">
               Because belonging should never depend on ability.
@@ -66,7 +67,7 @@ export default function About() {
             {VALUES.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.08}>
                 <div className="group relative flex min-h-[440px] items-end overflow-hidden rounded-3xl lg:min-h-[560px]">
-                  <img src={v.img} alt={v.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Picture src={v.img} alt={v.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/25 to-transparent" />
                   <div className="relative p-8 sm:p-10">
                     <h3 className="font-serif text-4xl text-porcelain sm:text-5xl">{v.title}</h3>
@@ -93,7 +94,7 @@ export default function About() {
               <Reveal key={j.title} delay={i * 0.08} className="h-full">
                 <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-teal-900/10 bg-white">
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img src={j.img} alt={j.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <Picture src={j.img} alt={j.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="p-8">
                     <h3 className="font-serif text-3xl text-teal-950">{j.title}</h3>

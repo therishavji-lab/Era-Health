@@ -18,14 +18,16 @@ export default function HeroVideo() {
         <video
           data-testid={HOME.heroVideo}
           className="h-full w-full object-cover [filter:brightness(1.14)_saturate(1.12)_contrast(1.03)]"
-          src="/videos/elora-story.mp4"
           poster="/videos/poster.jpg"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-        />
+        >
+          <source src="/videos/elora-story-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/videos/elora-story.mp4" type="video/mp4" />
+        </video>
       </motion.div>
 
       <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-teal-950/15 to-teal-950/10" />

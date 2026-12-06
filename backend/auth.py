@@ -183,6 +183,20 @@ def create_auth_router(db, send_email, reset_email_html) -> APIRouter:
                 token = header[7:]
         return _public(await _user_from_payload(_decode(token, "access")))
 
+    @router.get("/session")
+    async def session(request: Request, response: Response):
+        """Signed-in user or null. Never 401s, so signed-out visitors cause no console errors."""
+        try:
+            return {"user": _public(await _user_from_payload(_decode(request.cookies.get("access_token"), "access")))}
+        except HTTPException:
+            pass
+        try:
+            user = await _user_from_payload(_decode(request.cookies.get("refresh_token"), "refresh"))
+        except HTTPException:
+            return {"user": None}
+        _set_cookie(response, "access_token", create_access_token(str(user["_id"]), user["email"]), ACCESS_MAX_AGE)
+        return {"user": _public(user)}
+
     @router.post("/refresh")
     async def refresh(request: Request, response: Response):
         user = await _user_from_payload(_decode(request.cookies.get("refresh_token"), "refresh"))
