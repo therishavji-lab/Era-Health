@@ -1,0 +1,62 @@
+{
+  "summary": "Frontend-only retest of Elora Health header/mobile menu/hero video fixes using Chromium (Playwright default). All 7 requested items pass. ffprobe-verified video codecs. No console errors, no horizontal overflow on any tested page at 390px.",
+  "browser_engine": "Chromium (Playwright default)",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results_detail": {
+    "header_on_phone_widths": {
+      "320x700": "logo + 'Elora Health' + 'Safe Hands. Kind Hearts.' + toggle visible in single 78px row. Toggle at x=274, no overlap, scrollWidth==clientWidth (320).",
+      "360x740": "Same, toggle at x=300. No overlap, no overflow.",
+      "390x800": "Same, toggle at x=330. No overlap, no overflow. Verified screenshot."
+    },
+    "hero_video_mobile_390x800": {
+      "rect": "390 x 219.375px (aspect 1.778 ~ 16:9)",
+      "top": "78px (sits directly below fixed 78px header)",
+      "headline_h1_top": "416.97px (below the video, not covered)",
+      "currentSrc": "/videos/elora-story-mobile.mp4",
+      "videoWidth": 1280,
+      "videoHeight": 720,
+      "playing": "paused=false, currentTime advanced 2.83 -> 4.03, error=null"
+    },
+    "hero_video_desktop": {
+      "1920x800": "Full-bleed background (section 1920x800, video scaled 1.12 => 2150x896 behind headline). src=/videos/elora-story.mp4, videoWidth=1920, playing.",
+      "1024x768": "Same desktop source /videos/elora-story.mp4 at videoWidth=1920, playing."
+    },
+    "ffprobe": {
+      "elora-story.mp4": "h264, 1920x1080, yuv420p, duration=20.60s",
+      "elora-story-mobile.mp4": "h264, 1280x720, yuv420p, duration=20.60s"
+    },
+    "mobile_menu_accordion_390x800": {
+      "default_state": "All sub-links collapsed (our-values hidden, plan-management hidden).",
+      "about_toggle_expands": "The Meaning Behind Our Name, Our Values, Why Choose Elora Health - all visible.",
+      "services_toggle_collapses_about_and_expands_services": "About sub-links hidden; NDIS Services + DVA Services group headers visible.",
+      "contact_toggle_expands": "General Enquiries, Request a Call Back, Email - all visible.",
+      "contact_toggle_again_collapses": "general-enquiries no longer visible.",
+      "sub_link_navigation": "Tapping mobile-header-sub-our-values navigated to /about#values AND closed the menu (header-mobile-menu removed from DOM).",
+      "reopen_shows_collapsed": "After reopening, our-values hidden again."
+    },
+    "mobile_menu_scrollable_390x700": {
+      "scrollable": "scrollHeight=886 > clientHeight=621, menu is scrollable.",
+      "contact_reachable": "After scrolling to bottom, mobile-header-nav-contact is in view (top=608, viewport=700)."
+    },
+    "no_horizontal_overflow_at_390": "Verified on /, /about, /services, /services/ndis, /contact (scrollWidth == clientWidth == 390 on all).",
+    "console_errors": 0
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "HeroVideo.jsx uses window.matchMedia in a useState initializer, which means parallax only toggles between desktop/mobile on initial mount. If a user resizes/rotates between phone and desktop widths without reload, parallax state won't update. Minor; acceptable for the current design.",
+    "Header.jsx mobile navigation: The parent NavLink (e.g. 'About Us') is still a direct clickable link that navigates away even though the row also has a chevron toggle. This mirrors common patterns but if users intend only to expand, they may accidentally navigate. Not in scope of this retest."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped as requested)", "frontend": "100%"},
+  "test_credentials": "N/A for these tests",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Header name+tagline, mobile accordion dropdowns, mobile 16:9 video frame and video asset codecs are all verified. iteration_1 covered desktop codecs/auth/modals/contact. Nothing outstanding for the originally reported mobile issues."
+}

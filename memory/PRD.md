@@ -69,3 +69,9 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 - Root cause of "video not working": hero MP4 was encoded H.264 4:4:4 (yuv444p), unplayable on Safari/iOS and most phones. Re-encoded yuv420p: 1280x720 (2.4MB) desktop, 854x480 (1.2MB) phones; two <source> tags in HeroVideo.jsx. ALWAYS pass -pix_fmt yuv420p after xfade.
 - Speed: local WebP service images with srcset (public/images, 640/1200w), Picture.jsx (lazy, async decode), WebP logos + small favicon, non-blocking fonts with fewer weights, React.lazy pages and modals, GET /api/auth/session (no 401s for signed-out visitors). Production build: 0 warnings, main JS 201KB gzip.
 - Tested: testing agent iteration_1.json, 100% pass in Chromium. Safari/WebKit runtime NOT tested (engine unavailable in container).
+
+## Update — Dec 2026: Phone header, menu and video frame
+- Phone header shows logo + "Elora Health" + tagline. Mobile menu sub-links collapse into dropdowns (one open at a time).
+- Phones (<768px): hero film sits uncropped in a 16:9 frame under the header with the headline below; tablets/desktop keep the full-background hero.
+- Video re-encoded: desktop 1920x1080 (6.2MB), phone 1280x720 (3.7MB), yuv420p. Quality is capped by the existing stitched source (~2Mbps); original kitchen clip no longer on disk.
+- Tested: testing agent iteration_2.json, 100% pass (Chromium only).
