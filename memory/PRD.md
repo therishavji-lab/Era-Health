@@ -51,3 +51,16 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 ### Backlog
 - P1: Account page (my job registrations / enquiries), admin view of enquiries
 - P2: Real job listings managed by staff
+
+## Update — Dec 2026: Site structure and content pass
+- Header: Home / About Us / Our Services / Contact with dropdowns (left), Login + Register for Jobs + Find a Job (right). Mobile menu lists all sub-links.
+- About (/about): Meaning Behind Our Name (#meaning), Our Values "Safe Hands. Kind Hearts." (#values), Support for every journey, Why Choose Elora Health? (#why, copy DRAFTED by agent, awaiting client wording). No "Our Story".
+- Services: /services (hero + NDIS/DVA cards), /services/ndis (7 image cards), /services/dva (4 image cards). Data in src/data/site.js.
+- Contact (/contact): hero, 4 connect cards (phone number and email shown), enquiry chooser dialog -> client / professional forms (radio options per client spec), callback dialog "We'll call you!". /contact#enquiry opens the chooser. Forms generic in EnquiryForms.jsx; client/callback forms no longer collect email, so those two send no auto-reply.
+- Hero video: hands clip replaced by smiling older woman clip (Pexels 6248330), 20.6s.
+- Images: 10 AI-generated illustrative photos (service cards, services hero) + Unsplash stock. Wider full-width layout (max 2200px, px-20).
+- Tested by browser run: navigation, dropdowns, hash scroll, all three forms' payloads (requests intercepted, nothing sent to business inbox), mobile menu, no overflow. Testing agent not run.
+
+### Backlog
+- P0: Client to confirm which NDIS services Elora is authorised to deliver (plan note) and supply final "Why Choose" wording
+- P1: Account page / staff enquiry inbox; P2: real job listings

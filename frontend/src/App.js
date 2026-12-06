@@ -13,6 +13,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
 import Contact from "@/pages/Contact";
+import ServiceList from "@/pages/ServiceList";
 
 class ErrorBoundary extends Component {
   state = { error: null };
@@ -34,10 +35,16 @@ class ErrorBoundary extends Component {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && hash !== "#enquiry" ? document.getElementById(hash.slice(1)) : null;
+    if (!target) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    const timer = setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    return () => clearTimeout(timer);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -75,6 +82,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/ndis" element={<ServiceList kind="ndis" />} />
+            <Route path="/services/dva" element={<ServiceList kind="dva" />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
           <Footer />

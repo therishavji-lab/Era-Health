@@ -5,12 +5,7 @@ import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import { useCallbackModal } from "@/context/CallbackContext";
 import { HOME } from "@/constants/testIds";
-
-const IMG = {
-  hands: "https://images.unsplash.com/photo-1586324304780-c9a5031a3599?auto=format&fit=crop&w=1200&q=80",
-  goldenhour: "https://images.unsplash.com/photo-1543333995-a78aea2eee50?auto=format&fit=crop&w=1200&q=80",
-  caregiver: "https://images.unsplash.com/photo-1732194439368-4655fd0ea955?auto=format&fit=crop&w=1200&q=80",
-};
+import { IMG as SITE_IMG } from "@/data/site";
 
 export default function Home() {
   const { openCallback } = useCallbackModal();
@@ -21,7 +16,7 @@ export default function Home() {
 
       {/* Mission statement */}
       <section data-testid={HOME.mission} className="relative overflow-hidden bg-porcelain">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:py-32">
+        <div className="mx-auto grid max-w-[2200px] lg:px-14 xl:px-20 gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:py-32">
           <Reveal className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-widest2 text-teal-700">Our Promise</p>
             <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.12] text-teal-950 sm:text-5xl lg:text-6xl">
@@ -52,7 +47,7 @@ export default function Home() {
 
       {/* Pillars bento */}
       <section data-testid={HOME.pillars} className="bg-linen/60">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        <div className="mx-auto max-w-[2200px] lg:px-14 xl:px-20 px-5 py-24 sm:px-8 lg:py-32">
           <Reveal className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-widest2 text-teal-700">What We Stand For</p>
             <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.12] text-teal-950 sm:text-5xl">
@@ -61,11 +56,11 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            <Reveal className="lg:row-span-2">
+            <Reveal>
               <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl">
                 <img
-                  src={IMG.hands}
-                  alt="Gentle hands held together in care"
+                  src={SITE_IMG.safeHands}
+                  alt="A carer holding the hands of an older woman at home"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/30 to-transparent" />
@@ -73,28 +68,33 @@ export default function Home() {
                   <ShieldCheck className="h-8 w-8 text-brand-green" />
                   <h3 className="mt-4 font-serif text-3xl text-porcelain">Safe Hands</h3>
                   <p className="mt-3 max-w-xs text-sm leading-relaxed text-porcelain/80">
-                    Support grounded in dignity, trust, safety and respect — a qualified team that treats every
-                    person like family.
+                    Support grounded in dignity, trust, safety and respect for each person's choices.
                   </p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-teal-900/10 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(22,62,60,0.08)]">
-                <HeartHandshake className="h-8 w-8 text-teal-700" />
-                <div>
-                  <h3 className="mt-6 font-serif text-3xl text-teal-950">Kind Hearts</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                    Care guided by empathy, patience and a genuine belief in belonging. We see the person first —
-                    always.
+              <div className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl">
+                <img
+                  src={SITE_IMG.kindHearts}
+                  alt="A support worker and an older woman laughing together"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/30 to-transparent" />
+                <div className="relative p-8">
+                  <HeartHandshake className="h-8 w-8 text-brand-green" />
+                  <h3 className="mt-4 font-serif text-3xl text-porcelain">Kind Hearts</h3>
+                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-porcelain/80">
+                    Care guided by empathy, patience and the belief that every person deserves to belong.
                   </p>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.18}>
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-teal-800 p-8 text-porcelain grain">
+              <div className="relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-teal-800 p-8 text-porcelain grain">
                 <PhoneCall className="h-8 w-8 text-brand-green" />
                 <div>
                   <h3 className="mt-6 font-serif text-3xl">Prefer to talk it through?</h3>
@@ -118,7 +118,7 @@ export default function Home() {
 
       {/* Dual service preview */}
       <section data-testid={HOME.servicesPreview} className="bg-porcelain">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        <div className="mx-auto max-w-[2200px] lg:px-14 xl:px-20 px-5 py-24 sm:px-8 lg:py-32">
           <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-widest2 text-teal-700">Our Services</p>
@@ -136,14 +136,14 @@ export default function Home() {
             {[
               {
                 title: "NDIS Support",
-                img: IMG.caregiver,
+                img: SITE_IMG.sil,
                 text: "Empowering choice, independence and community life for people with disability — supports built around your goals.",
                 testid: "home-ndis-card",
                 cta: "Explore NDIS",
               },
               {
                 title: "DVA Support",
-                img: IMG.goldenhour,
+                img: SITE_IMG.dvaCommunity,
                 text: "Honouring veterans with respectful, dignified in-home and clinical care, arranged with warmth and understanding.",
                 testid: "home-dva-card",
                 cta: "Explore DVA",
@@ -151,7 +151,7 @@ export default function Home() {
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 0.1}>
                 <Link
-                  to="/services"
+                  to={card.testid === "home-ndis-card" ? "/services/ndis" : "/services/dva"}
                   data-testid={card.testid}
                   className="group relative block overflow-hidden rounded-3xl"
                 >
@@ -183,7 +183,7 @@ export default function Home() {
 
       {/* Conversation banner */}
       <section className="relative overflow-hidden bg-teal-950 grain">
-        <div className="mx-auto max-w-7xl px-5 py-24 text-center sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-[2200px] lg:px-14 xl:px-20 px-5 py-24 text-center sm:px-8 lg:py-28">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-widest2 text-brand-green">Let's Talk</p>
             <h2 className="mx-auto mt-5 max-w-3xl font-serif text-4xl font-medium leading-[1.15] text-porcelain sm:text-5xl">

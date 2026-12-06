@@ -31,7 +31,7 @@ export default function HeroVideo() {
       <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-teal-950/15 to-teal-950/10" />
       <div className="pointer-events-none absolute inset-0 grain" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-40 sm:px-8 lg:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-[2200px] lg:px-14 xl:px-20 px-5 pb-20 pt-40 sm:px-8 lg:pb-28">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}

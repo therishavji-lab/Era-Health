@@ -2,16 +2,19 @@ import { useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { PHONE_DISPLAY } from "@/data/site";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export const inputCls =
-  "w-full rounded-xl border border-teal-900/15 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20";
-export const labelCls = "mb-1.5 block text-xs font-semibold text-teal-900";
+  "w-full rounded-xl border border-teal-900/15 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20";
+export const labelCls = "mb-1.5 block text-sm font-semibold text-teal-900";
 const btnCls =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-teal-800 px-7 py-3 text-sm font-semibold text-porcelain transition hover:bg-teal-900 active:scale-[0.98] disabled:opacity-60";
+  "flex w-full items-center justify-center gap-2 rounded-full bg-teal-800 px-7 py-3.5 text-sm font-semibold text-porcelain transition-colors hover:bg-teal-900 active:scale-[0.98] disabled:opacity-60";
 
-export function SuccessPanel({ testId, name, title, body, onReset, resetLabel }) {
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export function SuccessPanel({ testId, name, body, onReset, resetLabel }) {
   return (
     <div data-testid={testId} className="py-6 text-center">
       <CheckCircle2 className="mx-auto h-12 w-12 text-brand-green" />
@@ -21,7 +24,7 @@ export function SuccessPanel({ testId, name, title, body, onReset, resetLabel })
         <button
           onClick={onReset}
           data-testid={`${testId}-again`}
-          className="mt-6 rounded-full border border-teal-800/30 px-6 py-2.5 text-sm font-medium text-teal-900 transition hover:bg-teal-50"
+          className="mt-6 rounded-full border border-teal-800/30 px-6 py-2.5 text-sm font-medium text-teal-900 transition-colors hover:bg-teal-50"
         >
           {resetLabel}
         </button>
@@ -30,21 +33,65 @@ export function SuccessPanel({ testId, name, title, body, onReset, resetLabel })
   );
 }
 
-export function ClientEnquiryForm({ ids }) {
-  const [form, setForm] = useState({ full_name: "", phone: "", email: "", support_needed: "NDIS Support", message: "" });
+function Field({ field, prefix, value, onChange }) {
+  const id = `${prefix}-${field.key}`;
+  if (field.options)
+    return (
+      <fieldset>
+        <legend className={labelCls}>{field.label}</legend>
+        <div className="flex flex-wrap gap-2">
+          {field.options.map((o) => (
+            <label
+              key={o.value}
+              className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors focus-within:ring-2 focus-within:ring-teal-700/30 ${
+                value === o.value
+                  ? "border-teal-800 bg-teal-800 text-porcelain"
+                  : "border-teal-900/20 bg-white text-teal-900 hover:bg-teal-50"
+              }`}
+            >
+              <input
+                type="radio"
+                name={id}
+                value={o.value}
+                checked={value === o.value}
+                onChange={onChange}
+                data-testid={`${id}-${slug(o.value)}`}
+                className="sr-only"
+              />
+              {o.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    );
+  const shared = { id, value, onChange, placeholder: field.placeholder, className: inputCls, "data-testid": `${id}-input` };
+  return (
+    <div>
+      <label htmlFor={id} className={labelCls}>{field.label}</label>
+      {field.type === "textarea" ? (
+        <textarea rows={3} maxLength={2000} {...shared} />
+      ) : (
+        <input required type={field.type || "text"} {...shared} />
+      )}
+    </div>
+  );
+}
+
+function EnquiryForm({ prefix, endpoint, initial, fields, submitLabel, successBody, againLabel }) {
+  const [form, setForm] = useState(initial);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
     setSending(true);
     try {
-      await axios.post(`${API}/enquiries/client`, form);
+      await axios.post(`${API}/enquiries/${endpoint}`, form);
       setDone(true);
-      toast.success("Enquiry received — we'll be in touch within one business day.");
+      toast.success("Thank you. We have received your details.");
     } catch (err) {
-      toast.error(err?.response?.data?.detail || "Something went wrong. Please try again or call us.");
+      const detail = err?.response?.data?.detail;
+      toast.error(typeof detail === "string" ? detail : `Something went wrong. Please try again or call ${PHONE_DISPLAY}.`);
     } finally {
       setSending(false);
     }
@@ -53,189 +100,98 @@ export function ClientEnquiryForm({ ids }) {
   if (done)
     return (
       <SuccessPanel
-        testId={ids.success}
+        testId={`${prefix}-success`}
         name={form.full_name.split(" ")[0]}
-        body="We have received your enquiry and a member of our team will contact you within one business day. If it's urgent, please call +61 474 088 085."
-        onReset={() => { setDone(false); setSending(false); }}
-        resetLabel="Send another enquiry"
+        body={successBody(form)}
+        onReset={() => {
+          setForm(initial);
+          setDone(false);
+        }}
+        resetLabel={againLabel}
       />
     );
 
   return (
-    <form id="client-enquiry" onSubmit={submit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Your Name *</label>
-          <input required data-testid={ids.name} value={form.full_name} onChange={set("full_name")} className={inputCls} placeholder="e.g. Sarah Mitchell" />
-        </div>
-        <div>
-          <label className={labelCls}>Contact Number *</label>
-          <input required type="tel" data-testid={ids.phone} value={form.phone} onChange={set("phone")} className={inputCls} placeholder="e.g. 0412 345 678" />
-        </div>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Email (optional — for our confirmation reply)</label>
-          <input type="email" data-testid={ids.email} value={form.email} onChange={set("email")} className={inputCls} placeholder="you@example.com" />
-        </div>
-        <div>
-          <label className={labelCls}>What support do you need? *</label>
-          <select data-testid={ids.support} value={form.support_needed} onChange={set("support_needed")} className={inputCls}>
-            <option>NDIS Support</option>
-            <option>DVA Support</option>
-            <option>Not sure</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label className={labelCls}>Your message (optional)</label>
-        <textarea rows={4} data-testid={ids.message} value={form.message} onChange={set("message")} className={inputCls} placeholder="Tell us a little about your situation — whatever feels comfortable." />
-      </div>
-      <button type="submit" disabled={sending} data-testid={ids.submit} className={btnCls}>
+    <form onSubmit={submit} data-testid={`${prefix}-form`} className="space-y-5">
+      {fields.map((f) => (
+        <Field
+          key={f.key}
+          field={f}
+          prefix={prefix}
+          value={form[f.key]}
+          onChange={(e) => setForm((s) => ({ ...s, [f.key]: e.target.value }))}
+        />
+      ))}
+      <button type="submit" disabled={sending} data-testid={`${prefix}-submit-button`} className={btnCls}>
         {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        {sending ? "Sending…" : "Send Enquiry"}
+        {sending ? "Sending…" : submitLabel}
       </button>
     </form>
   );
 }
 
-export function ProfessionalEnquiryForm({ ids }) {
-  const [form, setForm] = useState({ full_name: "", organisation: "", work_email: "", enquiry_type: "NDIS referral", message: "" });
-  const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+const SUPPORT = [
+  { value: "NDIS Support", label: "NDIS support" },
+  { value: "DVA Support", label: "DVA support" },
+];
 
-  const submit = async (e) => {
-    e.preventDefault();
-    setSending(true);
-    try {
-      await axios.post(`${API}/enquiries/professional`, form);
-      setDone(true);
-      toast.success("Referral enquiry received — we'll respond within one business day.");
-    } catch (err) {
-      toast.error(err?.response?.data?.detail || "Something went wrong. Please try again or email us.");
-    } finally {
-      setSending(false);
-    }
-  };
+export const ClientEnquiryForm = () => (
+  <EnquiryForm
+    prefix="client-enquiry"
+    endpoint="client"
+    initial={{ full_name: "", phone: "", support_needed: "NDIS Support", message: "" }}
+    fields={[
+      { key: "full_name", label: "Your name", placeholder: "Enter your name" },
+      { key: "phone", label: "Your contact number", type: "tel", placeholder: "Enter your phone number" },
+      { key: "support_needed", label: "What support do you need?", options: [...SUPPORT, { value: "Not sure", label: "Not sure" }] },
+      { key: "message", label: "Your message (optional)", type: "textarea", placeholder: "Tell us how we can help..." },
+    ]}
+    submitLabel="Send Enquiry"
+    againLabel="Send another enquiry"
+    successBody={() => `We have received your enquiry and will be in touch soon. If it is urgent, please call ${PHONE_DISPLAY}.`}
+  />
+);
 
-  if (done)
-    return (
-      <SuccessPanel
-        testId={ids.success}
-        name={form.full_name.split(" ")[0]}
-        body={`We have received your ${form.enquiry_type.toLowerCase()} for ${form.organisation}. Our team will review it and respond within one business day.`}
-        onReset={() => { setDone(false); setSending(false); }}
-        resetLabel="Submit another enquiry"
-      />
-    );
+export const ProfessionalEnquiryForm = () => (
+  <EnquiryForm
+    prefix="prof-enquiry"
+    endpoint="professional"
+    initial={{ full_name: "", organisation: "", work_email: "", enquiry_type: "NDIS referral", message: "" }}
+    fields={[
+      { key: "full_name", label: "Your name", placeholder: "Full name" },
+      { key: "organisation", label: "Organisation", placeholder: "Organisation name" },
+      { key: "work_email", label: "Work email", type: "email", placeholder: "Your work email" },
+      {
+        key: "enquiry_type",
+        label: "Type of enquiry",
+        options: [
+          { value: "NDIS referral", label: "NDIS referral" },
+          { value: "DVA referral", label: "DVA referral" },
+          { value: "Partnership", label: "Partnership opportunity" },
+          { value: "General enquiry", label: "General enquiry" },
+        ],
+      },
+      { key: "message", label: "Message (optional)", type: "textarea", placeholder: "How can we assist?" },
+    ]}
+    submitLabel="Submit Enquiry"
+    againLabel="Submit another enquiry"
+    successBody={(f) => `We have received your enquiry for ${f.organisation} and will reply to ${f.work_email} soon.`}
+  />
+);
 
-  return (
-    <form id="professional-enquiry" onSubmit={submit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Your Name *</label>
-          <input required data-testid={ids.name} value={form.full_name} onChange={set("full_name")} className={inputCls} placeholder="e.g. David Okafor" />
-        </div>
-        <div>
-          <label className={labelCls}>Organisation *</label>
-          <input required data-testid={ids.org} value={form.organisation} onChange={set("organisation")} className={inputCls} placeholder="e.g. Northside Community Care" />
-        </div>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Work Email *</label>
-          <input required type="email" data-testid={ids.email} value={form.work_email} onChange={set("work_email")} className={inputCls} placeholder="name@organisation.com.au" />
-        </div>
-        <div>
-          <label className={labelCls}>Enquiry Type *</label>
-          <select data-testid={ids.type} value={form.enquiry_type} onChange={set("enquiry_type")} className={inputCls}>
-            <option>NDIS referral</option>
-            <option>DVA referral</option>
-            <option>Partnership</option>
-            <option>General enquiry</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label className={labelCls}>Message (optional)</label>
-        <textarea rows={4} data-testid={ids.message} value={form.message} onChange={set("message")} className={inputCls} placeholder="Referral details, availability, or anything we should know." />
-      </div>
-      <button type="submit" disabled={sending} data-testid={ids.submit} className={btnCls}>
-        {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        {sending ? "Sending…" : "Submit Enquiry"}
-      </button>
-    </form>
-  );
-}
-
-export function CallbackForm({ ids }) {
-  const [form, setForm] = useState({ full_name: "", phone: "", email: "", enquiry_about: "NDIS Support", best_time: "Anytime" });
-  const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
-
-  const submit = async (e) => {
-    e.preventDefault();
-    setSending(true);
-    try {
-      await axios.post(`${API}/enquiries/callback`, form);
-      setDone(true);
-      toast.success("Call back requested — we'll ring you at your preferred time.");
-    } catch (err) {
-      toast.error(err?.response?.data?.detail || "Something went wrong. Please try again or call us.");
-    } finally {
-      setSending(false);
-    }
-  };
-
-  if (done)
-    return (
-      <SuccessPanel
-        testId={ids.success}
-        name={form.full_name.split(" ")[0]}
-        body={`We have noted your preferred time as ${form.best_time.toLowerCase()} and will call you on ${form.phone}.`}
-        onReset={() => { setDone(false); setSending(false); }}
-        resetLabel="Request another call back"
-      />
-    );
-
-  return (
-    <form id="callback-form" onSubmit={submit} className="space-y-4">
-      <div>
-        <label className={labelCls}>Your Name *</label>
-        <input required data-testid={ids.name} value={form.full_name} onChange={set("full_name")} className={inputCls} placeholder="e.g. Sarah Mitchell" />
-      </div>
-      <div>
-        <label className={labelCls}>Phone Number *</label>
-        <input required type="tel" data-testid={ids.phone} value={form.phone} onChange={set("phone")} className={inputCls} placeholder="e.g. 0412 345 678" />
-      </div>
-      <div>
-        <label className={labelCls}>Email (optional — for our confirmation reply)</label>
-        <input type="email" data-testid={ids.email} value={form.email} onChange={set("email")} className={inputCls} placeholder="you@example.com" />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Enquiry About *</label>
-          <select data-testid={ids.topic} value={form.enquiry_about} onChange={set("enquiry_about")} className={inputCls}>
-            <option>NDIS Support</option>
-            <option>DVA Support</option>
-            <option>General enquiry</option>
-          </select>
-        </div>
-        <div>
-          <label className={labelCls}>Best Time to Call *</label>
-          <select data-testid={ids.time} value={form.best_time} onChange={set("best_time")} className={inputCls}>
-            <option>Anytime</option>
-            <option>Morning</option>
-            <option>Afternoon</option>
-          </select>
-        </div>
-      </div>
-      <button type="submit" disabled={sending} data-testid={ids.submit} className={btnCls}>
-        {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        {sending ? "Sending…" : "Request a Call Back"}
-      </button>
-    </form>
-  );
-}
+export const CallbackForm = () => (
+  <EnquiryForm
+    prefix="callback"
+    endpoint="callback"
+    initial={{ full_name: "", phone: "", enquiry_about: "NDIS Support", best_time: "Anytime" }}
+    fields={[
+      { key: "full_name", label: "Your name", placeholder: "Enter your name" },
+      { key: "phone", label: "Your phone number", type: "tel", placeholder: "Enter your contact number" },
+      { key: "enquiry_about", label: "What is your enquiry about?", options: [...SUPPORT, { value: "General enquiry", label: "General enquiry" }] },
+      { key: "best_time", label: "When would you prefer us to call?", options: ["Anytime", "Morning", "Afternoon"].map((v) => ({ value: v, label: v })) },
+    ]}
+    submitLabel="Request a Call Back"
+    againLabel="Request another call back"
+    successBody={(f) => `We have noted your preferred time as ${f.best_time.toLowerCase()} and will call you on ${f.phone}.`}
+  />
+);

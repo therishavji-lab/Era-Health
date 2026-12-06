@@ -9,17 +9,15 @@ const exploreLinks = [
 ];
 
 const servicesLinks = [
-  "Daily Living Support",
-  "Personal Care",
-  "Community Participation",
-  "Support Coordination",
-  "Nursing and Clinical Care",
+  { name: "NDIS Services", path: "/services/ndis" },
+  { name: "DVA Services", path: "/services/dva" },
+  { name: "Send an Enquiry", path: "/contact#enquiry" },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-teal-950 text-porcelain/80 grain relative">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-[2200px] lg:px-14 xl:px-20 px-5 py-16 sm:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="inline-flex rounded-2xl bg-white p-3 shadow-lg">
@@ -51,8 +49,10 @@ export default function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-widest2 text-porcelain/50">Services</h4>
             <ul className="mt-5 space-y-3">
               {servicesLinks.map((s) => (
-                <li key={s} className="text-sm text-porcelain/70">
-                  {s}
+                <li key={s.path}>
+                  <Link to={s.path} className="text-sm transition-colors hover:text-brand-green" data-testid={`footer-service-${s.path.split("/").pop().replace("#", "-")}`}>
+                    {s.name}
+                  </Link>
                 </li>
               ))}
             </ul>
