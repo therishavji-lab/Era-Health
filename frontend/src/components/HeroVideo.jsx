@@ -17,7 +17,7 @@ export default function HeroVideo() {
       <motion.div style={{ y }} className="absolute inset-0 scale-[1.12]">
         <video
           data-testid={HOME.heroVideo}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover [filter:brightness(1.14)_saturate(1.12)_contrast(1.03)]"
           src="/videos/elora-story.mp4"
           poster="/videos/poster.jpg"
           autoPlay
@@ -28,7 +28,7 @@ export default function HeroVideo() {
         />
       </motion.div>
 
-      <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-teal-950/35 to-teal-950/40" />
+      <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-teal-950/15 to-teal-950/10" />
       <div className="pointer-events-none absolute inset-0 grain" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-40 sm:px-8 lg:pb-28">

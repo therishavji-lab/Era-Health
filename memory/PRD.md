@@ -40,3 +40,14 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 ## Notes
 - No auth in this app; no test credentials (see test_credentials.md)
 - Emails send from Emergent's shared domain with display name "Elora Health"; replies go to elorahealth1@gmail.com
+
+## Update — Dec 2026: Header login + brighter hero
+- Header top right now shows only: Login menu, Register for Jobs, Find a Job (Request a Call Back / Contact Us removed from header; Contact stays in nav, call-back stays in hero and Contact page).
+- Email + password accounts for any visitor: sign up, log in, log out, forgot password via emailed 6-digit code. Backend in /app/backend/auth.py (JWT httpOnly cookies, bcrypt, lockout after 5 failures); frontend AuthContext.js, AuthModal.jsx, LoginMenu.jsx.
+- Logged-in users get name/email prefilled in the job registration form. No account dashboard yet.
+- Hero video brightened (CSS brightness/saturation filter, lighter overlay).
+- Tested: curl for all auth endpoints + browser flow (register, reload persistence, logout, wrong password, login, mobile menu). Testing agent not run.
+
+### Backlog
+- P1: Account page (my job registrations / enquiries), admin view of enquiries
+- P2: Real job listings managed by staff

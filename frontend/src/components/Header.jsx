@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useCallbackModal } from "@/context/CallbackContext";
 import { HEADER } from "@/constants/testIds";
+import { LoginMenu } from "@/components/LoginMenu";
 
 const NAV = [
   { name: "Home", path: "/", id: HEADER.navHome },
@@ -15,7 +16,7 @@ const NAV = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { openCallback, openJobs } = useCallbackModal();
+  const { openJobs } = useCallbackModal();
   const location = useLocation();
 
   useEffect(() => setOpen(false), [location.pathname]);
@@ -75,36 +76,22 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex xl:gap-2.5">
-          <button
-            data-testid={HEADER.findJobBtn}
-            onClick={() => openJobs("find")}
-            className="rounded-full px-3 py-2 text-xs font-semibold text-teal-900 transition hover:bg-teal-50 active:scale-[0.98]"
-          >
-            Find a Job
-          </button>
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <LoginMenu />
           <button
             data-testid={HEADER.registerJobBtn}
             onClick={() => openJobs("register")}
-            className="rounded-full border border-brand-green/70 bg-brand-green/10 px-3.5 py-2 text-xs font-semibold text-teal-900 transition hover:bg-brand-green/25 active:scale-[0.98]"
+            className="rounded-full border-2 border-brand-green px-4 py-2 text-sm font-semibold text-teal-900 transition-colors hover:bg-brand-green/20 active:scale-[0.98]"
           >
             Register for Jobs
           </button>
-          <span className="mx-0.5 hidden h-5 w-px bg-teal-900/15 xl:block" />
           <button
-            data-testid={HEADER.callBackBtn}
-            onClick={openCallback}
-            className="rounded-full border border-teal-800/30 bg-white/80 px-3.5 py-2 text-xs font-medium text-teal-900 transition hover:border-teal-700 hover:bg-teal-50 active:scale-[0.98] xl:px-4 xl:text-sm"
+            data-testid={HEADER.findJobBtn}
+            onClick={() => openJobs("find")}
+            className="rounded-full border-2 border-teal-800 bg-teal-800 px-4 py-2 text-sm font-semibold text-porcelain shadow-sm transition-colors hover:border-teal-900 hover:bg-teal-900 active:scale-[0.98]"
           >
-            Request a Call Back
+            Find a Job
           </button>
-          <Link
-            data-testid={HEADER.contactBtn}
-            to="/contact"
-            className="rounded-full bg-teal-800 px-4 py-2 text-xs font-medium text-porcelain shadow-sm transition hover:bg-teal-900 active:scale-[0.98] xl:px-5 xl:text-sm"
-          >
-            Contact Us
-          </Link>
         </div>
 
         <button
@@ -165,23 +152,7 @@ export default function Header() {
                   Register for Jobs
                 </button>
               </div>
-              <button
-                data-testid={HEADER.callBackBtn}
-                onClick={() => {
-                  setOpen(false);
-                  openCallback();
-                }}
-                className="rounded-full border border-teal-800/30 bg-white px-5 py-3 text-sm font-medium text-teal-900"
-              >
-                Request a Call Back
-              </button>
-              <Link
-                data-testid={HEADER.contactBtn}
-                to="/contact"
-                className="rounded-full bg-teal-800 px-5 py-3 text-center text-sm font-medium text-porcelain"
-              >
-                Contact Us
-              </Link>
+              <LoginMenu className="w-full py-2" />
             </div>
           </motion.div>
         )}

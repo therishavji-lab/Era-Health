@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CallbackModal from "@/components/CallbackModal";
 import JobsModal from "@/components/JobsModal";
 import { CallbackContext } from "@/context/CallbackContext";
+import { AuthProvider } from "@/context/AuthContext";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -64,6 +65,7 @@ function App() {
 
   return (
     <ErrorBoundary>
+      <AuthProvider>
       <CallbackContext.Provider value={{ openCallback, openJobs }}>
         <BrowserRouter>
           <ScrollToTop />
@@ -84,6 +86,7 @@ function App() {
           />
         </BrowserRouter>
       </CallbackContext.Provider>
+      </AuthProvider>
     </ErrorBoundary>
   );
 }

@@ -19,6 +19,8 @@ from pymongo import ASCENDING, DESCENDING, IndexModel
 from pydantic import BaseModel, Field
 from starlette.middleware.cors import CORSMiddleware
 
+from auth import create_auth_router
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
@@ -30,6 +32,12 @@ INDEXES: dict[str, list[IndexModel]] = {
     "enquiries": [
         IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
         IndexModel([("id", ASCENDING)], name="id", unique=True),
+    ],
+    "users": [IndexModel([("email", ASCENDING)], name="email", unique=True)],
+    "password_reset_tokens": [IndexModel([("expires_at", ASCENDING)], name="expires_at_ttl", expireAfterSeconds=0)],
+    "login_attempts": [
+        IndexModel([("identifier", ASCENDING)], name="identifier"),
+        IndexModel([("updated_at", ASCENDING)], name="updated_at_ttl", expireAfterSeconds=86400),
     ],
 }
 
@@ -258,6 +266,18 @@ def _job_reply(name: str, role: str) -> str:
     return _shell("Thank you for registering your interest | Elora Health", inner)
 
 
+def _reset_code_email(safe_name: str, code: str) -> str:
+    inner = (
+        f'<p {_P}>Dear {safe_name},</p>'
+        f'<p {_P}>We received a request to reset the password for your Elora Health account. '
+        f"Enter this code on the Elora Health website to choose a new password:</p>"
+        f'<p style="margin:0 0 14px 0;font-size:28px;font-weight:bold;letter-spacing:6px;color:#163E3C;">{code}</p>'
+        f'<p {_P}>The code expires in 15 minutes. If you did not ask for it, you can ignore this email '
+        f"and your password will stay the same.</p>" + _sig()
+    )
+    return _shell("Your password reset code", inner)
+
+
 # ---------- models ----------
 class ClientEnquiryIn(BaseModel):
     full_name: str = Field(min_length=1, max_length=120)
@@ -481,6 +501,7 @@ async def register_job_interest(input: JobsRegisterIn):
     return {"status": "success", "id": doc["id"], "auto_reply_sent": auto_sent}
 
 
+api_router.include_router(create_auth_router(db, send_email, _reset_code_email))
 app.include_router(api_router)
 
 app.add_middleware(

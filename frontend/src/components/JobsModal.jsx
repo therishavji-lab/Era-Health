@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useAuth } from "@/context/AuthContext";
 import { SuccessPanel, inputCls, labelCls } from "@/components/EnquiryForms";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -20,13 +21,15 @@ export default function JobsModal({ open, initialTab, onOpenChange }) {
   const [form, setForm] = useState({ full_name: "", email: "", phone: "", role_interest: "Support Worker", message: "" });
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => {
     if (open) {
       setTab(initialTab || "find");
       setDone(false);
+      if (user) setForm((f) => ({ ...f, full_name: f.full_name || user.name, email: f.email || user.email }));
     }
-  }, [open, initialTab]);
+  }, [open, initialTab, user]);
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
