@@ -56,8 +56,8 @@ export default function ServiceList({ kind }) {
                 data-testid={`${kind}-service-${s.slug}`}
                 className="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-teal-900/10 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(22,62,60,0.1)]"
               >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <Picture src={s.img} alt={s.name} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="relative h-0 overflow-hidden pb-[75%]">
+                  <Picture src={s.img} alt={s.name} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div className="flex flex-1 flex-col p-7">
                   <h2 className="font-serif text-2xl leading-snug text-teal-950">{s.name}</h2>

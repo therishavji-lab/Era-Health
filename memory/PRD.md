@@ -75,3 +75,9 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 - Phones (<768px): hero film sits uncropped in a 16:9 frame under the header with the headline below; tablets/desktop keep the full-background hero.
 - Video re-encoded: desktop 1920x1080 (6.2MB), phone 1280x720 (3.7MB), yuv420p. Quality is capped by the existing stitched source (~2Mbps); original kitchen clip no longer on disk.
 - Tested: testing agent iteration_2.json, 100% pass (Chromium only).
+
+## Update — Dec 2026: "Logo & video not shown on phone" (cause NOT confirmed)
+- Could not reproduce (Chromium only; no WebKit in container; phone model unknown). Suspected older iOS Safari: WebP logo (iOS<14) + CSS aspect-ratio video frame (iOS<15).
+- Changes: logos -> small PNG, service photos -> progressive JPEG (public/images), all ratio boxes use padding-bottom (no Tailwind aspect-* in app code), video retries play() on mount/first touch, phone poster-mobile.jpg (48KB) + 720p Main-profile video (2.9MB).
+- iteration_3.json: logo/video/cards pass in Chromium; its "aspect-* still present" finding was stale (main agent DOM check: 0 aspect classes, 0 broken images). Not re-run through testing agent.
+- If user still reports it: ask phone model, browser, and whether viewing preview or published site; note package.json dev browserslist targets only latest browsers in preview.

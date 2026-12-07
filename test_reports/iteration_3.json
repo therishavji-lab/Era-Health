@@ -1,0 +1,33 @@
+{
+  "summary": "Chromium-only frontend verification of the phone logo/video fix on Elora Health. Mobile (390x800) header logo /elora-mark.png loads (naturalWidth 251, rendered 80x36 px) next to 'Elora Health' text. Hero video <video data-testid='home-hero-video'> renders directly below the 78px header with box 390x219.375 (= 390*0.5625, padding-bottom technique, computed aspect-ratio 'auto'), playing (paused=false, currentTime advances 2.60->5.10), poster /videos/poster-mobile.jpg, currentSrc /videos/elora-story-mobile.mp4, no error. Desktop (1920x800) hero video fills hero (2150x896 due to md:scale-[1.12]), currentSrc /videos/elora-story.mp4, poster /videos/poster.jpg, playing. Footer logo /elora-logo.png loads at both widths. ffprobe: elora-story-mobile.mp4 H.264 Main yuv420p 1280x720; elora-story.mp4 H.264 **High** profile yuv420p 1920x1080. Image cards render at non-zero box heights with naturalWidth>0 on /, /about, /services/ndis (7 cards), /services/dva (4 cards), /contact (2 cards) and inside the enquiry dialog. No horizontal overflow at 390px on /, /about, /services/ndis, /contact. No app console errors (only PostHog bot-filter warnings). WebKit binary not installed in this environment (/pw-browsers/webkit-2388 missing), so the iOS Safari repeat was NOT performed - Chromium passing does not prove the fix on the user's real phone.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Home.jsx (service preview cards)", "issue": "Still uses Tailwind 'aspect-[4/3] w-full ... sm:aspect-[16/10]' for image wrappers. On iOS Safari <15 (the suspected user browser) aspect-ratio is unsupported, so these card frames will collapse to height 0 and the images will not show - the same bug class as the fixed hero video.", "selector": "div.aspect-[4/3].w-full.overflow-hidden.sm:aspect-[16/10]", "priority": "HIGH"},
+      {"component": "About.jsx ('Support for every journey' cards)", "issue": "Image wrapper uses className 'aspect-[4/3] overflow-hidden' - will collapse on iOS <15 Safari.", "selector": "div.aspect-[4/3].overflow-hidden", "priority": "HIGH"},
+      {"component": "ServiceList.jsx (NDIS/DVA service cards)", "issue": "Image wrapper uses 'aspect-[4/3] overflow-hidden' - will collapse on iOS <15 Safari. Affects 7 NDIS cards and 4 DVA cards.", "selector": "div.aspect-[4/3].overflow-hidden", "priority": "HIGH"},
+      {"component": "EnquiryDialog.jsx", "issue": "Image wrapper uses aspect-[16/9] / aspect-[16/8] on the contact-enquiry-card preview and dialog image - will collapse on iOS <15 Safari.", "selector": "span.block.w-full.overflow-hidden.aspect-[16/9], span.block.w-full.overflow-hidden.aspect-[16/8]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "The stated fix claim 'all aspect-ratio boxes use the padding-bottom technique' is NOT fully applied: Tailwind 'aspect-*' classes still remain in /app/frontend/src/pages/Home.jsx:159, /app/frontend/src/pages/About.jsx:96, /app/frontend/src/pages/ServiceList.jsx:59 and /app/frontend/src/components/EnquiryDialog.jsx:39. Replace them with the padding-bottom technique (e.g., 'relative h-0 pb-[75%]' for 4:3, 'pb-[62.5%]' for 16:10, 'pb-[56.25%]' for 16:9, 'pb-[50%]' for 16:8) and add 'absolute inset-0 h-full w-full object-cover' on the inner <img>, matching HeroVideo.jsx.",
+    "elora-story.mp4 (desktop) is encoded as H.264 **High** profile. The briefing stated 'H.264 yuv420p 1920x1080' with no profile; Main/Baseline is safer for very old devices. Flag only if the user's device also needs the desktop breakpoint (<= 767px uses mobile source so desktop is likely >=iPad - High profile is fine there).",
+    "Cannot verify the fix in WebKit: /pw-browsers/webkit-2388 is not installed in this container. Chromium-only green does NOT prove the fix for the user on an older iPhone. Real-device or BrowserStack iOS 13/14 Safari verification is required."
+  ],
+  "critical_code_review_comments": [
+    "HeroVideo.jsx uses `useState(() => window.matchMedia(...).matches)` which is fine at runtime but sets desktop/mobile once at mount only; rotating a tablet or resizing will not swap sources (OK for the reported bug).",
+    "Picture.jsx srcSet only handles '/images/' and 'w=1200' patterns; other remote hosts fall through with no srcset (acceptable, but worth noting).",
+    "HeroVideo.jsx <source media='(max-width: 767px)'> ordering is correct, but some old browsers ignore media on <source>; relying on it is OK because elora-story-mobile.mp4 is listed first and is 720p which is tolerable on desktop too."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "70% (chromium) - aspect-* regression on image cards; webkit untested"},
+  "test_credentials": "none required",
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Chromium checks for hero video + logos pass. The remaining risk is the 4 files still using Tailwind aspect-* classes (Home.jsx:159, About.jsx:96, ServiceList.jsx:59, EnquiryDialog.jsx:39). After the main agent converts them to padding-bottom, re-grep src (excluding components/ui) for 'aspect-' - expect no matches - and re-verify image card box heights at 390 width on /, /about, /services/ndis, /services/dva, /contact and inside the enquiry dialog. WebKit is not installed in this env; request iOS Safari <15 verification externally.",
+  "rca of the issue": "The user reported 'logo & video not shown on phone'. RCA from the code: (1) the logo was WebP (iOS Safari <14 cannot decode WebP) - fixed, logos are now PNG (/elora-mark.png, /elora-logo.png) and verified to load. (2) The hero video frame used CSS aspect-ratio which iOS Safari <15 does not support, collapsing the frame to 0 height - fixed, HeroVideo now uses pb-[56.25%] and the computed aspect-ratio of the frame is 'auto' (verified). Mitigation gap: four other image containers (Home service previews, About cards, NDIS/DVA service cards, Enquiry dialog) still use Tailwind 'aspect-*', meaning any user on iOS <15 will see collapsed/empty image boxes on those pages. Converting them to padding-bottom using the same pattern as HeroVideo will fully close the regression."
+}

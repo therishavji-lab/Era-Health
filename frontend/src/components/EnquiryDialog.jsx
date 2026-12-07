@@ -36,8 +36,8 @@ export function EnquiryTypeCard({ type, onSelect, compact = false }) {
       onClick={() => onSelect(type.key)}
       className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-teal-900/10 bg-white text-left transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(22,62,60,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
     >
-      <span className={`block w-full overflow-hidden ${compact ? "aspect-[16/9]" : "aspect-[16/8]"}`}>
-        <Picture src={type.img} alt={type.alt} sizes="(min-width: 1024px) 40vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <span className={`relative block h-0 w-full overflow-hidden ${compact ? "pb-[56.25%]" : "pb-[50%]"}`}>
+        <Picture src={type.img} alt={type.alt} sizes="(min-width: 1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
       </span>
       <span className={`flex flex-1 flex-col ${compact ? "p-5" : "p-8"}`}>
         <span className={`font-serif text-teal-950 ${compact ? "text-xl" : "text-3xl"}`}>{type.title}</span>

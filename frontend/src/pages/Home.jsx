@@ -156,11 +156,11 @@ export default function Home() {
                   data-testid={card.testid}
                   className="group relative block overflow-hidden rounded-3xl"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
+                  <div className="relative h-0 w-full overflow-hidden pb-[75%] sm:pb-[62.5%]">
                     <Picture
                       src={card.img}
                       alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/25 to-transparent" />

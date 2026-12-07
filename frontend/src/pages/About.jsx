@@ -93,8 +93,8 @@ export default function About() {
             {JOURNEYS.map((j, i) => (
               <Reveal key={j.title} delay={i * 0.08} className="h-full">
                 <div className="group flex h-full flex-col overflow-hidden rounded-3xl border border-teal-900/10 bg-white">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <Picture src={j.img} alt={j.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="relative h-0 overflow-hidden pb-[75%]">
+                    <Picture src={j.img} alt={j.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="p-8">
                     <h3 className="font-serif text-3xl text-teal-950">{j.title}</h3>
