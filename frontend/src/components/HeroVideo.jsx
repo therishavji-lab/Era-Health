@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, PhoneCall } from "lucide-react";
@@ -8,6 +8,16 @@ import { HOME } from "@/constants/testIds";
 export default function HeroVideo() {
   const ref = useRef(null);
   const { openCallback } = useCallbackModal();
+  const videoRef = useRef(null);
+
+  // Some phones (low power or data saver mode) block autoplay: retry on the first touch.
+  useEffect(() => {
+    const play = () => videoRef.current?.play().catch(() => {});
+    play();
+    window.addEventListener("touchstart", play, { once: true, passive: true });
+    return () => window.removeEventListener("touchstart", play);
+  }, []);
+
   const [desktop] = useState(() => window.matchMedia("(min-width: 768px)").matches);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -16,12 +26,13 @@ export default function HeroVideo() {
   return (
     <section ref={ref} data-testid={HOME.hero} className="relative flex flex-col bg-teal-950 md:min-h-[100svh] md:justify-end md:overflow-hidden">
       {/* Phones: the whole 16:9 film sits in its own frame. Tablets and up: it fills the hero. */}
-      <div className="relative mt-[78px] aspect-video w-full overflow-hidden md:absolute md:inset-0 md:mt-0 md:aspect-auto md:scale-[1.12]">
-        <motion.div style={desktop ? { y } : undefined} className="h-full w-full">
+      <div className="relative mt-[78px] h-0 w-full overflow-hidden pb-[56.25%] md:absolute md:inset-0 md:mt-0 md:h-auto md:pb-0 md:scale-[1.12]">
+        <motion.div style={desktop ? { y } : undefined} className="absolute left-0 top-0 h-full w-full">
           <video
             data-testid={HOME.heroVideo}
             className="h-full w-full object-cover [filter:brightness(1.14)_saturate(1.12)_contrast(1.03)]"
-            poster="/videos/poster.jpg"
+            ref={videoRef}
+            poster={desktop ? "/videos/poster.jpg" : "/videos/poster-mobile.jpg"}
             autoPlay
             muted
             loop

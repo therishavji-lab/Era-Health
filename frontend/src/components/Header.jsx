@@ -104,7 +104,7 @@ export default function Header() {
     >
       <div className="flex h-[78px] items-center gap-6 px-5 sm:px-8 lg:px-14 xl:gap-10 xl:px-20">
         <Link to="/" data-testid={HEADER.logo} className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Elora Health home">
-          <img src="/elora-mark.webp" width="251" height="112" decoding="async" alt="" className="logo-beat h-9 w-auto object-contain sm:h-12" />
+          <img src="/elora-mark.png" width="251" height="112" decoding="async" alt="" className="logo-beat h-9 w-auto object-contain sm:h-12" />
           <span className="flex flex-col leading-none">
             <span className="whitespace-nowrap font-serif text-xl font-semibold tracking-tight text-teal-900 sm:text-[1.35rem]">Elora Health</span>
             <span className="mt-1 whitespace-nowrap text-[0.5rem] font-semibold uppercase tracking-[0.16em] text-teal-700/80 sm:text-[0.58rem] sm:tracking-widest2">Safe Hands. Kind Hearts.</span>

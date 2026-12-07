@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="inline-flex rounded-2xl bg-white p-3 shadow-lg">
-              <img src="/elora-logo.webp" width="224" height="224" loading="lazy" decoding="async" alt="Elora Health — Safe Hands. Kind Hearts." className="h-24 w-24 object-contain" />
+              <img src="/elora-logo.png" width="224" height="224" loading="lazy" decoding="async" alt="Elora Health — Safe Hands. Kind Hearts." className="h-24 w-24 object-contain" />
             </div>
             <p className="mt-6 max-w-sm font-serif text-2xl italic leading-snug text-porcelain">
               Care that sees the person, living the life fully.

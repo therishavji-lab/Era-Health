@@ -1,4 +1,4 @@
-const gen = (name) => `/images/${name}-1200.webp`;
+const gen = (name) => `/images/${name}-1200.jpg`;
 const stock = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=70`;
 
 export const PHONE_DISPLAY = "+61 474 088 085";
