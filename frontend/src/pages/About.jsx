@@ -48,11 +48,7 @@ export default function About() {
             </p>
           </Reveal>
           <div className="relative min-h-[360px]">
-            <Picture src={IMG.gumtrees} alt="Australian gum trees in golden light" eager className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-teal-950/75 via-transparent to-transparent" />
-            <p className="absolute inset-x-0 bottom-0 p-8 font-serif text-2xl italic leading-snug text-porcelain sm:p-12 sm:text-3xl">
-              Because belonging should never depend on ability.
-            </p>
+            <Picture src={IMG.dvaHome} alt="A support worker handing a cup of tea to an older man at home" eager className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>

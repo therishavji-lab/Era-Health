@@ -58,9 +58,6 @@ export function LoginMenu({ className = "" }) {
             <DropdownMenuItem data-testid="header-login-option" onSelect={() => openAuth("login")} className={itemCls}>
               Log in
             </DropdownMenuItem>
-            <DropdownMenuItem data-testid="header-signup-option" onSelect={() => openAuth("register")} className={itemCls}>
-              Create an account
-            </DropdownMenuItem>
           </>
         )}
       </DropdownMenuContent>

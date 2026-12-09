@@ -22,7 +22,6 @@ export const IMG = {
   kindHearts: stock("1765896387377-e293914d1e69"),
   belonging: stock("1764173039543-f9f197744e1b"),
   reception: stock("1484863137850-59afcfe05386"),
-  gumtrees: stock("1609998277445-c238f9d1d024"),
   garden: stock("1756312177475-eb9a92b6dc4f"),
 };
 

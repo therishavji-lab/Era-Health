@@ -146,13 +146,6 @@ export default function Header() {
         <div className="ml-auto hidden items-center gap-2.5 lg:flex">
           <LoginMenu />
           <button
-            data-testid={HEADER.registerJobBtn}
-            onClick={() => openJobs("register")}
-            className="whitespace-nowrap rounded-full border-2 border-brand-green px-4 py-2 text-sm font-semibold text-teal-900 transition-colors hover:bg-brand-green/20 active:scale-[0.98]"
-          >
-            Register for Jobs
-          </button>
-          <button
             data-testid={HEADER.findJobBtn}
             onClick={() => openJobs("find")}
             className="whitespace-nowrap rounded-full border-2 border-teal-800 bg-teal-800 px-4 py-2 text-sm font-semibold text-porcelain shadow-sm transition-colors hover:border-teal-900 hover:bg-teal-900 active:scale-[0.98]"
@@ -183,17 +176,7 @@ export default function Header() {
             data-testid="header-mobile-menu"
             className="max-h-[calc(100svh-78px)] overflow-y-auto border-t border-teal-900/10 bg-porcelain px-5 pb-8 pt-4 lg:hidden"
           >
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                data-testid="mobile-register-job-button"
-                onClick={() => {
-                  setOpen(false);
-                  openJobs("register");
-                }}
-                className="rounded-full border-2 border-brand-green px-4 py-2.5 text-xs font-semibold text-teal-900"
-              >
-                Register for Jobs
-              </button>
+            <div className="grid">
               <button
                 data-testid="mobile-find-job-button"
                 onClick={() => {

@@ -81,3 +81,10 @@ Build a professional website for Elora Health Pty Ltd (Australian NDIS & DVA sup
 - Changes: logos -> small PNG, service photos -> progressive JPEG (public/images), all ratio boxes use padding-bottom (no Tailwind aspect-* in app code), video retries play() on mount/first touch, phone poster-mobile.jpg (48KB) + 720p Main-profile video (2.9MB).
 - iteration_3.json: logo/video/cards pass in Chromium; its "aspect-* still present" finding was stale (main agent DOM check: 0 aspect classes, 0 broken images). Not re-run through testing agent.
 - If user still reports it: ask phone model, browser, and whether viewing preview or published site; note package.json dev browserslist targets only latest browsers in preview.
+
+## Update — Dec 2026: Client text/button edits
+- Header: only Login + Find a Job (Register for Jobs button removed on desktop and mobile; Register tab still inside the Find a Job pop-up).
+- Login dropdown: "Create an account" removed (link still exists inside the login pop-up; /api/auth/register unchanged).
+- Home: services heading now "We believe care should be personal, respectful and centred around what matters to you."; NDIS/DVA card texts per client; "Because belonging should never depend on ability." removed (Home + About).
+- About hero: gum tree photo and caption replaced with carer-and-older-man photo (dvaHome).
+- Self-checked by screenshot only (testing agent skipped to save credits).

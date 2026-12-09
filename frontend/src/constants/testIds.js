@@ -20,6 +20,5 @@ export const HEADER = {
   navServices: "header-nav-services",
   navContact: "header-nav-contact",
   findJobBtn: "header-find-job-button",
-  registerJobBtn: "header-register-job-button",
   mobileToggle: "header-mobile-menu-toggle",
 };

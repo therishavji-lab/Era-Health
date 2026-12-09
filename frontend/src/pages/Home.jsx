@@ -29,8 +29,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.12} className="flex flex-col justify-end lg:col-span-5">
             <p className="text-lg font-light leading-relaxed text-teal-900/80 sm:text-xl">
-              The right support to help people live with dignity, independence and a sense of belonging. Because
-              belonging should never depend on ability.
+              The right support to help people live with dignity, independence and a sense of belonging.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {["NDIS Support", "DVA Support", "In-Home & Community Care"].map((chip) => (
@@ -121,10 +120,10 @@ export default function Home() {
       <section data-testid={HOME.servicesPreview} className="bg-porcelain">
         <div className="mx-auto max-w-[2200px] lg:px-14 xl:px-20 px-5 py-24 sm:px-8 lg:py-32">
           <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-xl">
+            <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-widest2 text-teal-700">Our Services</p>
               <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.12] text-teal-950 sm:text-5xl">
-                Tailored pathways for Australians
+                We believe care should be personal, respectful and centred around what matters to you.
               </h2>
             </div>
             <Link to="/services" data-testid={HOME.exploreBtn} className="group inline-flex items-center gap-2 text-sm font-semibold text-teal-800">
@@ -138,14 +137,14 @@ export default function Home() {
               {
                 title: "NDIS Support",
                 img: SITE_IMG.sil,
-                text: "Empowering choice, independence and community life for people with disability — supports built around your goals.",
+                text: "Support for participants, families and carers.",
                 testid: "home-ndis-card",
                 cta: "Explore NDIS",
               },
               {
                 title: "DVA Support",
                 img: SITE_IMG.dvaCommunity,
-                text: "Honouring veterans with respectful, dignified in-home and clinical care, arranged with warmth and understanding.",
+                text: "Care and support options for veterans.",
                 testid: "home-dva-card",
                 cta: "Explore DVA",
               },
